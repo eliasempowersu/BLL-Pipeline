@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>BLL Pipeline TV</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080a0f; --panel:#121722; --panel2:#151b27; --line:#263143;
+  --text:#f2f4fa; --muted:#929bad; --cyan:#2da8ee; --cyan-dim:#102d42;
+  --lime:#39da88; --amber:#ff7626; --red:#ff4f57; --gold:#f5b83d; --blue:#31a9f4;
+  --wash:rgba(255,255,255,.03);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Condensed",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;padding:14px 20px 10px;gap:10px;background:radial-gradient(1200px 500px at 85% -10%,rgba(45,168,238,.08),transparent 60%),var(--bg)}
+/* ---------- header ---------- */
+.topbar{position:relative;flex:0 0 auto;height:clamp(76px,12vh,110px);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#04121c}
+.banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
+.topbar::after{content:"";position:absolute;inset:auto 0 0 0;height:70%;background:linear-gradient(to top,rgba(3,10,16,.45),rgba(3,10,16,0));pointer-events:none}
+.topbar h1{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.top-right{position:absolute;z-index:2;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;background:rgba(5,11,17,.72);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:7px 10px}
+.top-right .date{display:block;color:var(--muted);font:500 clamp(9px,.8vw,11px)/1.25 "IBM Plex Mono",monospace;letter-spacing:.08em;white-space:nowrap;text-align:right}
+.board-picker{display:flex;flex-direction:column;gap:3px;min-width:168px}
+.board-picker-label{font:700 8.5px/1 "IBM Plex Mono",monospace;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.board-select{appearance:none;-webkit-appearance:none;width:100%;background:#0e1622 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23929bad' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:8px;color:var(--text);font:600 12.5px/1.2 "IBM Plex Mono",monospace;letter-spacing:.02em;padding:8px 28px 8px 10px;cursor:pointer}
+.board-select:hover{border-color:var(--cyan)}
+.board-select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.board-select option{background:#0e1622;color:var(--text)}
+/* ---------- summary tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;flex:0 0 auto}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px 10px;min-width:0}
+.tile .k{display:block;color:var(--muted);font:600 clamp(8px,.75vw,11px)/1.3 "IBM Plex Mono",monospace;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .v{display:block;font-size:clamp(24px,2.6vw,40px);font-weight:700;line-height:1.02;letter-spacing:-.02em;margin-top:3px;white-space:nowrap}
+.tile .v small{font-size:.45em;color:var(--muted);font-weight:600;letter-spacing:0}
+.tile .c{display:block;color:var(--muted);font-size:clamp(10px,.9vw,13px);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-red{color:var(--red)} .v-lime{color:var(--lime)} .v-cyan{color:var(--cyan)} .v-gold{color:var(--gold)}
+/* ---------- stage track ---------- */
+.track{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 18px 12px}
+.track-line{position:relative;height:4px;background:#1b2a3a;border-radius:99px;margin:16px 6px 8px}
+.track-fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--amber),var(--cyan),var(--gold),var(--blue),var(--lime));transition:width 1s ease}
+.track-car{position:absolute;top:50%;left:0;transform:translate(-50%,-54%);transition:left 1s ease;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.track-nodes{display:grid;grid-template-columns:repeat(6,1fr);margin-top:2px}
+.tnode{text-align:center;min-width:0}
+.tnode .dot{display:block;width:11px;height:11px;border-radius:50%;margin:-19px auto 6px;border:2px solid var(--bg);position:relative;z-index:1}
+.tnode .nm{display:block;font:600 clamp(9px,.85vw,12px)/1.2 "IBM Plex Mono",monospace;letter-spacing:.14em}
+.tnode .ct{display:block;font-size:clamp(15px,1.5vw,22px);font-weight:700;line-height:1.1}
+/* ---------- pages ---------- */
+.pages{position:relative;flex:1 1 auto;min-height:0}
+.page{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(26px);transition:opacity .55s ease,transform .55s ease;display:flex;flex-direction:column;min-height:0}
+.page.active{opacity:1;visibility:visible;transform:none}
+.page.before{transform:translateX(-26px)}
+/* ---------- matrix ---------- */
+.matrix{flex:1;display:grid;grid-template-rows:auto repeat(5,minmax(0,1fr));gap:8px;min-height:0}
+.mrow{display:grid;grid-template-columns:232px repeat(6,minmax(0,1fr));gap:8px;min-height:0}
+.mrow.head{min-height:0}
+.mh{font:600 clamp(8px,.75vw,11px)/1.25 "IBM Plex Mono",monospace;letter-spacing:.12em;text-align:center;align-self:end;padding-bottom:2px;text-transform:uppercase}
+.mh small{display:block;font-size:1.5em;letter-spacing:0;font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700}
+.person-cell{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;gap:10px;align-items:center;min-width:0;overflow:hidden}
+.person-cell img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 0%;flex:0 0 auto;border:2px solid var(--line)}
+.person-cell .ptxt{min-width:0;flex:1}
+.person-cell .pn{font-size:clamp(14px,1.25vw,19px);font-weight:700;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person-cell .pm{color:var(--muted);font:500 clamp(8px,.75vw,11px)/1.35 "IBM Plex Mono",monospace;letter-spacing:.04em;margin-top:3px}
+.cell{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.cell.empty{align-items:center;justify-content:center;color:#3d4a5f;font-size:20px}
+.cell.hot{border-color:#6b3a1f;background:#221610}
+.cell.count{align-items:center;justify-content:center;padding:6px}
+.cell.count .count-num{font-size:clamp(32px,3.4vw,54px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.cell.count.zero .count-num{color:#3d4a5f;font-size:clamp(20px,2vw,30px);font-weight:600}
+.mcard{display:flex;gap:8px;min-height:0;flex:1;overflow:hidden}
+.mcard img{width:42%;height:46px;object-fit:cover;border-radius:8px;flex:0 0 auto}
+.mcard .noimg{width:42%;height:46px;border-radius:8px;background:#0d1420;border:1px dashed #2c3c55;display:flex;align-items:center;justify-content:center;color:var(--muted);font:600 8px/1.3 "IBM Plex Mono",monospace;letter-spacing:.08em;text-align:center;padding:4px;flex:0 0 auto}
+.mcard .mi{min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.mcard .mn{font-weight:700;font-size:clamp(12px,1.1vw,16px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .mv{color:#c7d2e2;font-size:clamp(10px,.9vw,13px);line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .ms{color:var(--muted);font:500 clamp(8px,.72vw,10.5px)/1.2 "IBM Plex Mono",monospace;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{position:absolute;right:7px;bottom:5px;background:rgba(8,10,15,.82);padding:1px 5px;border-radius:5px;color:var(--cyan);font:600 clamp(9px,.8vw,11.5px)/1.25 "IBM Plex Mono",monospace;letter-spacing:.06em}
+.flag{display:inline-block;font:700 clamp(7px,.62vw,9px)/1 "IBM Plex Mono",monospace;letter-spacing:.07em;padding:3px 6px;border-radius:5px;text-transform:uppercase;vertical-align:1px}
+.flag.mgr{background:var(--gold);color:#171106}
+.flag.na{background:var(--red);color:#fff}
+.flag.same{background:#3a2413;color:var(--amber);border:1px solid #6b3a1f}
+.collide{flex:0 0 auto;margin-top:8px;background:#2a1a12;border:1px solid #6b3a1f;border-radius:10px;padding:7px 14px;display:flex;gap:16px;align-items:center;overflow:hidden}
+.collide h3{margin:0;font:700 clamp(9px,.8vw,11px)/1.3 "IBM Plex Mono",monospace;letter-spacing:.12em;color:var(--amber);text-transform:uppercase;white-space:nowrap}
+.collide p{margin:0;font-size:clamp(10px,.92vw,13.5px);line-height:1.35;color:var(--text);flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.collide strong{color:var(--amber)}
+/* ---------- person pages ---------- */
+.person-page{flex:1;display:grid;grid-template-columns:288px minmax(0,1fr);gap:12px;min-height:0}
+.rail{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.rail img{width:100%;flex:0 1 auto;min-height:0;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0%;background:#0c1424;border-radius:12px;display:block;align-self:flex-start}
+.rail h2{margin:12px 0 0;font-size:clamp(24px,2.2vw,34px);line-height:1;font-weight:700}
+.rail .role{color:var(--muted);font:600 clamp(9px,.8vw,11px)/1.4 "IBM Plex Mono",monospace;letter-spacing:.16em;margin-top:5px;text-transform:uppercase}
+.rail-stats{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rstat{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.rstat .k{display:block;color:var(--muted);font:600 8.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.rstat .v{display:block;font-size:clamp(19px,1.8vw,27px);font-weight:700;line-height:1.05;margin-top:3px}
+.rail .note{margin-top:auto;padding-top:12px;color:var(--muted);font-size:clamp(11px,1vw,14px);line-height:1.4}
+.stage-cols{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;min-height:0}
+.scol{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
+.scol-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:2px 2px 0}
+.scol-head .nm{font:600 clamp(8px,.78vw,11px)/1.2 "IBM Plex Mono",monospace;letter-spacing:.11em;text-transform:uppercase}
+.scol-head .ct{font-size:clamp(16px,1.5vw,22px);font-weight:700}
+.scol-body{flex:1;display:flex;flex-direction:column;gap:6px;min-height:0;overflow:hidden}
+.scol-empty{border:1px dashed #22314a;border-radius:10px;color:#3d4a5f;text-align:center;padding:12px 4px;font:600 9px/1.4 "IBM Plex Mono",monospace;letter-spacing:.1em}
+.lcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;gap:8px;align-items:center;min-height:0}
+.lcard img{width:74px;height:52px;object-fit:cover;border-radius:7px;flex:0 0 auto}
+.lcard .noimg{width:74px;height:52px;border-radius:7px;background:#0d1420;border:1px dashed #2c3c55;display:flex;align-items:center;justify-content:center;color:var(--muted);font:600 7.5px/1.25 "IBM Plex Mono",monospace;letter-spacing:.05em;text-align:center;padding:3px;flex:0 0 auto}
+.lcard .li{min-width:0}
+.lcard .ln{font-weight:700;font-size:clamp(12px,1.08vw,15.5px);line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .lv{color:#c7d2e2;font-size:clamp(10px,.88vw,12.5px);line-height:1.15;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .lx{color:var(--muted);font-size:clamp(9.5px,.82vw,12px);line-height:1.2;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lcard{position:relative}
+.lcard.soldcard{border-color:#245e3b;background:linear-gradient(90deg,rgba(57,218,136,.13),rgba(57,218,136,.03))}
+.scol-body.compact{gap:3px}
+.scol-body.compact .lcard{padding:3px 5px}
+.scol-body.compact .lcard img,.scol-body.compact .lcard .noimg{width:52px;height:30px}
+.scol-body.compact .lcard .lx{display:none}
+.scol-body.compact .lcard .flags{position:absolute;top:3px;right:5px;margin:0!important}
+.scol-body.compact .lcard.hasflags .ln{padding-right:86px}
+.rail{padding:12px}
+.rail-stats{margin-top:10px;gap:6px}
+.rstat{padding:6px 9px}
+.rstat .v{font-size:clamp(17px,1.6vw,23px)}
+.person-cell .pm{font-size:10px}
+.lcard .amt{color:var(--lime);font-weight:700}
+/* ---------- footer cycle bar ---------- */
+.cyclebar{flex:0 0 auto;display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 12px}
+.cycle-label{font:600 clamp(8px,.75vw,10.5px)/1.35 "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.cycle-label strong{color:var(--text);display:block;font-size:1.25em;letter-spacing:.03em}
+.thumbs{display:flex;gap:7px;align-items:center}
+.thumb{display:flex;align-items:center;gap:7px;background:var(--wash);border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 4px;cursor:pointer;min-height:38px}
+.thumb img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 0%}
+.thumb span{font:600 clamp(9px,.8vw,11px)/1 "IBM Plex Mono",monospace;letter-spacing:.06em;white-space:nowrap}
+.thumb.on{border-color:var(--cyan);background:var(--cyan-dim)}
+.thumb:focus-visible,.cbtn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.progress{flex:0 0 10%;width:10%;max-width:10vw;height:5px;background:#1b2a3a;border-radius:99px;overflow:hidden;margin-left:auto;order:98}
+.progress i{display:block;height:100%;width:0;background:var(--cyan);border-radius:99px}
+.cycle-label.upnext{flex:0 1 auto;width:auto;max-width:15%;min-width:0;overflow:hidden;text-align:left;order:99}
+.cycle-label.upnext strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;display:block}
+html[data-hatch-target="tv"] .cyclebar{overflow:hidden}
+html[data-hatch-target="tv"] .cycle-label.upnext{max-width:15vw;flex:0 1 auto}
+html[data-hatch-target="tv"] .cycle-label.upnext strong{font-size:9px;letter-spacing:0}
+.cbtn{background:var(--wash);border:1px solid var(--line);border-radius:9px;min-width:42px;min-height:38px;padding:0 12px;cursor:pointer;font:600 12px/1 "IBM Plex Mono",monospace}
+.cbtn:hover{border-color:var(--cyan)}
+.footstamp{flex:0 0 auto;color:#536071;font:500 clamp(8px,.72vw,10px)/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-align:right}
+/* frozen snapshot overlay (monthly archive, War Room pattern — opened via the header board dropdown) */
+.snap-overlay{position:fixed;inset:0;z-index:60;background:rgba(4,7,11,.9);display:none;align-items:center;justify-content:center;padding:22px}
+.snap-overlay.open{display:flex}
+.snap-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:880px;width:100%;max-height:92vh;overflow:auto;padding:22px 26px}
+.snap-card h2{margin:0;font-size:clamp(22px,2.2vw,32px)}
+.snap-card .snap-sub{color:var(--gold);font:600 clamp(9px,.85vw,12px)/1.4 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+.snap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:16px}
+.snap-person{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.snap-person .spn{font-weight:700;font-size:16px}
+.snap-person .spm{color:var(--muted);font:500 10.5px/1.5 "IBM Plex Mono",monospace;margin-top:3px}
+.snap-sold{display:flex;gap:8px;align-items:center;background:var(--wash);border:1px solid #245e3b;border-radius:10px;padding:6px;margin-top:8px}
+.snap-sold img{width:74px;height:52px;object-fit:cover;border-radius:7px;flex:0 0 auto}
+.snap-sold .ssn{font-weight:700;font-size:14.5px}
+.snap-sold .ssv{color:#c7d2e2;font-size:12.5px}
+.snap-sold .ssnote{color:var(--lime);font-size:12px;font-weight:700}
+.snap-close{margin-top:18px;background:var(--wash);border:1px solid var(--line);border-radius:9px;min-height:40px;padding:0 18px;cursor:pointer;font:600 12px/1 "IBM Plex Mono",monospace}
+.snap-close:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+/* ---------- TV target (960x540) ---------- */
+html[data-hatch-target="tv"] .app{padding:30px 52px 22px;gap:6px;overflow:hidden}
+html[data-hatch-target="tv"] .topbar{height:56px;border-radius:9px}
+html[data-hatch-target="tv"] .top-right{right:8px;padding:4px 7px;border-radius:8px;gap:2px}
+html[data-hatch-target="tv"] .top-right .date{font-size:7.5px;letter-spacing:.04em;white-space:nowrap}
+html[data-hatch-target="tv"] .board-picker-label{display:none}
+html[data-hatch-target="tv"] .board-picker{min-width:142px;gap:3px}
+html[data-hatch-target="tv"] .board-picker-label{font-size:7px}
+html[data-hatch-target="tv"] .board-select{font-size:10.5px;padding:6px 22px 6px 8px;background-position:right 7px center}
+html[data-hatch-target="tv"] .track{padding:5px 12px 7px}
+html[data-hatch-target="tv"] .track-line{margin:11px 6px 5px}
+html[data-hatch-target="tv"] .tnode .dot{margin:-16px auto 4px}
+html[data-hatch-target="tv"] .tnode .ct{font-size:15px}
+html[data-hatch-target="tv"] .tile .v{font-size:20px}
+html[data-hatch-target="tv"] .mrow{grid-template-columns:150px repeat(6,minmax(0,1fr))}
+html[data-hatch-target="tv"] .person-cell .pn{font-size:10.5px}
+html[data-hatch-target="tv"] .person-cell img{width:30px;height:30px}
+html[data-hatch-target="tv"] .cell{padding:4px}
+html[data-hatch-target="tv"] .mcard{flex-direction:column;gap:2px}
+html[data-hatch-target="tv"] .mcard img,html[data-hatch-target="tv"] .mcard .noimg{width:100%;height:18px;max-height:none;font-size:6px;letter-spacing:.03em}
+html[data-hatch-target="tv"] .mcard .mn{font-size:10.5px}
+html[data-hatch-target="tv"] .mcard .mv{font-size:8.5px}
+html[data-hatch-target="tv"] .mcard .flag{display:none}
+html[data-hatch-target="tv"] .more{top:3px;bottom:auto;right:4px;font-size:7.5px}
+/* TV matrix cells: photo strip + customer name only — vehicle, stock and flags
+   carry on the full person pages, which have the room to show them in full. */
+html[data-hatch-target="tv"] .cell .mcard{flex-direction:column;gap:2px}
+html[data-hatch-target="tv"] .cell .mcard img,html[data-hatch-target="tv"] .cell .mcard .noimg{width:100%;height:18px;max-height:none}
+html[data-hatch-target="tv"] .cell .mcard .mv,html[data-hatch-target="tv"] .cell .mcard .ms{display:none}
+html[data-hatch-target="tv"] .cell .mcard .mn{font-size:10.5px}
+html[data-hatch-target="tv"] .person-cell{padding:5px 6px}
+html[data-hatch-target="tv"] .person-cell .pn{font-size:9.5px}
+html[data-hatch-target="tv"] .person-cell img{width:26px;height:26px}
+html[data-hatch-target="tv"] .pmx{display:none}
+html[data-hatch-target="tv"] .mcard img,html[data-hatch-target="tv"] .mcard .noimg{width:36%;height:30px}
+html[data-hatch-target="tv"] .mcard .ms{display:none}
+html[data-hatch-target="tv"] .tile{padding:5px 9px 6px}
+html[data-hatch-target="tv"] .tile .v{font-size:23px}
+html[data-hatch-target="tv"] .tile .c{display:none}
+html[data-hatch-target="tv"] .mrow{grid-template-columns:146px repeat(6,minmax(0,1fr));gap:6px}
+html[data-hatch-target="tv"] .person-cell{padding:5px 7px;gap:7px}
+html[data-hatch-target="tv"] .person-cell .pn{font-size:12.5px}
+html[data-hatch-target="tv"] .person-cell .pm{font-size:7.5px;line-height:1.3}
+html[data-hatch-target="tv"] .mcard img,html[data-hatch-target="tv"] .mcard .noimg{width:36%;height:30px;max-height:none}
+html[data-hatch-target="tv"] .mcard .mn{font-size:11px}
+html[data-hatch-target="tv"] .mcard .mv{font-size:9px}
+html[data-hatch-target="tv"] .mcard .ms{font-size:7.5px}
+html[data-hatch-target="tv"] .more{font-size:8px}
+html[data-hatch-target="tv"] .flag{font-size:6.5px;padding:2px 4px}
+html[data-hatch-target="tv"] .cyclebar{padding:5px 8px;gap:8px}
+html[data-hatch-target="tv"] .thumb{padding:3px;min-height:32px}
+html[data-hatch-target="tv"] .thumb span{display:none}
+html[data-hatch-target="tv"] .thumb img{width:24px;height:24px}
+html[data-hatch-target="tv"] .cbtn{min-height:32px;min-width:36px;padding:0 8px}
+html[data-hatch-target="tv"] .footstamp{display:none}
+html[data-hatch-target="tv"] .rail{padding:10px}
+html[data-hatch-target="tv"] .rail h2{font-size:20px;margin-top:8px}
+html[data-hatch-target="tv"] .rail .note{display:none}
+html[data-hatch-target="tv"] .lcard img,html[data-hatch-target="tv"] .lcard .noimg{width:52px;height:38px}
+html[data-hatch-target="tv"] .lcard{padding:4px}
+html[data-hatch-target="tv"] .lcard .lx{-webkit-line-clamp:1}
+html[data-hatch-target="tv"] .person-page{grid-template-columns:212px minmax(0,1fr)}
+html[data-hatch-target="tv"] .person-cell img{width:38px;height:38px}
+html[data-hatch-target="tv"] .mcard img,html[data-hatch-target="tv"] .mcard .noimg{max-height:52px}
+html[data-hatch-target="tv"] .cell.count .count-num{font-size:30px}
+html[data-hatch-target="tv"] .cell.count.zero .count-num{font-size:18px}
+html[data-hatch-target="tv"] .rail-stats{gap:5px;margin-top:8px}
+html[data-hatch-target="tv"] .track{padding:6px 14px 8px}
+html[data-hatch-target="tv"] .collide{display:none}
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh;padding:12px}
+  .topbar{height:84px}
+  .top-right{right:8px;padding:6px 9px;gap:3px;max-width:calc(100% - 16px)}
+  .top-right .date{font-size:9px;letter-spacing:.05em}
+  .board-picker{min-width:138px}
+  .board-select{font-size:11.5px;padding:7px 24px 7px 8px}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .pages{flex:none}
+  .page{position:relative;display:none}
+  .page.active{display:flex}
+  .matrix{grid-template-rows:none}
+  .mrow{grid-template-columns:1fr 1fr}
+  .mrow.head{display:none}
+  .person-cell{grid-column:1/-1}
+  .cell{min-height:86px}
+  .person-page{grid-template-columns:1fr}
+  .rail img{flex:none;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0%}
+  .stage-cols{grid-template-columns:1fr}
+  .scol-body{overflow:visible}
+  .tnode .nm{font-size:8px;letter-spacing:.03em}
+  .collide{flex-wrap:wrap}
+  .collide p{white-space:normal}
+  .cyclebar{flex-wrap:wrap}
+  .thumb span{display:none}
+  .thumb{padding:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .page{transition:none}
+  .track-fill,.track-car{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <img class="banner-img" src="assets/banner.webp" alt="Mercedes-Benz G-Class, BMW X5 and Volvo XC90 in front of the Berglund Luxury Lynchburg showroom at dusk" width="2688" height="864">
+    <h1>BERGLUND LUXURY LYNCHBURG — LEAD PIPELINE</h1>
+    <div class="top-right">
+      <label class="board-picker" for="boardSelect">
+        <span class="board-picker-label">Change board</span>
+        <select id="boardSelect" class="board-select" aria-label="Change board — select month">
+          <option value="2026-12" selected>December 2026 — Live</option>
+        </select>
+      </label>
+      <span class="date">DAY 6 OF 27 · PULLED DEC 7, 2026</span>
+    </div>
+  </header>
+
+  <section class="tiles" aria-label="Store summary">
+    <div class="tile"><span class="k">Working clients</span><span class="v">40</span><span class="c">Active — Dec 1–7 eLEADS pull</span></div>
+    <div class="tile"><span class="k">New — not contacted</span><span class="v v-red">36</span><span class="c">Of 43 in Report Builder</span></div>
+    <div class="tile"><span class="k">Appointments created</span><span class="v v-cyan">9</span><span class="c">Dec 1–7 · team total</span></div>
+    <div class="tile"><span class="k">Sold MTD</span><span class="v v-lime">4 <small>units</small></span><span class="c">$12,411 total gross</span></div>
+    <div class="tile"><span class="k">Calls / Texts MTD</span><span class="v">154 <small>/ 395</small></span><span class="c">Purple Cloud · Dec 1–7</span></div>
+  </section>
+
+  <section class="track" aria-label="Pipeline stage track">
+    <div class="track-line"><div class="track-fill" id="trackFill"></div><span class="track-car" id="trackCar" aria-hidden="true"><svg width="34" height="18" viewBox="0 0 34 18"><path d="M2 13 L5 7 Q6 5 9 5 L20 5 Q24 5 27 8 L31 11 Q32 12 32 13 L32 15 L2 15 Z" fill="#f5b83d"/><circle cx="9" cy="15" r="2.6" fill="#0b0e14" stroke="#f5b83d"/><circle cx="25" cy="15" r="2.6" fill="#0b0e14" stroke="#f5b83d"/></svg></span></div>
+    <div class="track-nodes" id="trackNodes"></div>
+  </section>
+
+  <main class="pages" id="pages"></main>
+
+  <footer>
+    <div class="cyclebar">
+      <div class="cycle-label">Now showing<strong id="nowLabel">Overview</strong></div>
+      <nav class="thumbs" id="thumbs" aria-label="Cycle pages"></nav>
+      <button type="button" class="cbtn" id="prevBtn" aria-label="Previous page">‹</button>
+      <button type="button" class="cbtn" id="pauseBtn" aria-label="Pause auto-cycle">❚❚</button>
+      <button type="button" class="cbtn" id="nextBtn" aria-label="Next page">›</button>
+      <div class="progress" aria-hidden="true"><i id="progFill"></i></div>
+      <div class="cycle-label upnext">Up next<strong id="nextLabel">—</strong></div>
+    </div>
+    <p class="footstamp">SOURCE: BLL WAR ROOM — SALES PEOPLE TAB · SOLD UNITS + ACTIVITY + WORKING CLIENTS · DEC 1–7, 2026 · PULLED DEC 7, 2026 · CAR PHOTOS ARE THE DEALERSLINK TITLE PHOTO FOR EACH STOCKED CAR · SOLD-CAR PHOTOS ARE LOCAL ARCHIVED COPIES, KEPT ON THE BOARD THROUGH DEC 31, 2026 · MODEL IMAGE SHOWN ONLY WHERE NO STOCK PHOTO EXISTS</p>
+  </footer>
+</div>
+<div class="snap-overlay" id="snapOverlay" role="dialog" aria-modal="true" aria-labelledby="snapTitle">
+  <div class="snap-card">
+    <h2 id="snapTitle">Saved board</h2>
+    <div class="snap-sub" id="snapSub">Frozen snapshot — does not refresh</div>
+    <div class="snap-grid" id="snapGrid"></div>
+    <div id="snapSold"></div>
+    <button type="button" class="snap-close" id="snapClose">Back to live board</button>
+  </div>
+</div>
+<script>
+var STAGES=[
+ {id:'new',label:'New',color:'#ff4f57'},
+ {id:'working',label:'Working',color:'#ff7626'},
+ {id:'engaged',label:'Engaged',color:'#2da8ee'},
+ {id:'negotiation',label:'Negotiation',color:'#f5b83d'},
+ {id:'appointment',label:'Appointment',color:'#31a9f4'},
+ {id:'sold',label:'Sold',color:'#39da88'}
+];
+/* Stage counts as shown on the War Room Sales People tab (Report Builder pop. 43):
+   New-Not Contacted 36 · Working 3 · Manager Review 1 (shown in Negotiation) ·
+   Engaged 0 · Appointment 0 · Sold column shows December's 4 sold deals. */
+var TRACK_COUNTS={new:36,working:3,engaged:0,negotiation:1,appointment:0,sold:4};
+var F_MGR='<span class="flag mgr">Manager Review</span>';
+var F_NA='<span class="flag na">Not Available</span>';
+var F_SAME='<span class="flag same">Same Car ×2</span>';
+function L(n,veh,stock,img,stage,next,flags){return {n:n,veh:veh,stock:stock,img:img,stage:stage,next:next,flags:flags||''}}
+function S(n,veh,stock,img,note){return {n:n,veh:veh,stock:stock,img:img,note:note}}
+var PEOPLE=[
+{id:'ripley',name:'David Ripley',short:'Ripley',photo:'assets/ripley.jpg',color:'#31a9f4',
+ act:{showroom:3,phone:4,internet:9,appts:1,calls:40,texts:240},
+ sold:{units:2,total:'$637',front:'$487',back:'$150'},
+ note:'Largest book on the board — 14 working clients, 2 already sold in December.',
+ leads:[
+  L('Jennifer Ruiz','Used 2024 BMW X5','LLB4311A','LLB4311A.jpg','negotiation','Manager review call due — email only, get with Elias. May be another scam lead.',F_MGR),
+  L('Karito Rodriguez','Used 2025 Mercedes-Benz C-Class','LLL6404','LLL6404.jpg','working','Working — verify several things on the car before he moves forward. Quote sent.',F_SAME),
+  L('Jill R Wolfe','No vehicle pinned','','','new','Phone only, no email — Roanoke test drive Mon/Wed ~2:30 PM on the MDX. Confirm day/time by phone.'),
+  L('Charles White','Sell-only — deceased father\u2019s XC60','','car-xc60.jpg','new','No email, do not text — coming back Mon/Tue to finalize if siblings don\u2019t buy. Follow up Monday by phone.'),
+  L('Aaron McMillin','Used 2026 Toyota Tacoma','LLP6449','LLP6449.jpg','new','Sales AI availability sent — follow up by phone/email, confirm availability with Elias first, video walkaround.'),
+  L('Britt Cleveland','New 2027 Volvo XC90','','car-xc90.jpg','new','Requested a dealer quote — get with Elias before price, send availability email with quote, call + video walkaround.'),
+  L('Bob Smith','New 2027 BMW X1','','car-x1.jpg','new','Replied STOP — do not text, email only. Send availability email, follow up by phone, price with Elias.'),
+  L('Christopher Reynolds','New 2026 BMW 330','LLB4269','LLB4269.jpg','new','Test drive shown Dec 4 — wants a 2023/2024 M Sport, not brand new. Phone follow-up due.'),
+  L('John Gauger II','Used 2025 Volvo XC90','LLB4310A','LLB4310A.jpg','new','Forest VA — in the vehicle, coming back for his car.'),
+  L('Alexander Kerr','Used 2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','new','Pataskala OH, phone no good — do not quote as available.',F_NA+' '+F_SAME),
+  L('Alelopehu Young','Used 2026 BMW X5 M60i','SM36597A','car-x5.jpg','new','Indianapolis, email only — verify location first (200+ mi).'),
+  L('Emma Hudson','No vehicle pinned','','','new','Lynchburg — totaled Subaru, $450–500/mo, $3,000 down. Mom in town next week, plans to come look again.'),
+  L('Margaret R Minton','No vehicle pinned','','','new','Duffield VA, no email — voicemail full, find out which vehicle.'),
+  L('Name Unknown (218)','No vehicle pinned','','','new','CarGurus phone lead, Duluth MN — verify location first (200+ mi), get name, email and vehicle. Call was 2 seconds.')
+ ],
+ soldDeals:[
+  S('Hardesty','2027 BMW 330','LLB4401','LLB4401.jpg','Sold Dec 2 · $520 total'),
+  S('Morcom','2026 Volvo XC90','LRV2376','car-xc90.jpg','Sold Dec 5 · $117 total')
+ ]},
+{id:'arabi',name:'Pirooz Arabi',short:'Arabi',photo:'assets/arabi.jpg',color:'#ff7626',
+ act:{showroom:1,phone:1,internet:7,appts:2,calls:33,texts:68},
+ sold:{units:1,total:'$1,462',front:'-$110',back:'$1,572'},
+ note:'10 working clients — watch the Kallam flag: told the store Dec 5 they had already purchased.',
+ leads:[
+  L('Ken Tucci','No vehicle pinned','','','working','Working — NJ. Manager lease numbers ASAP.'),
+  L('Paul Kallam','New 2026 Mercedes-Benz C-Class','LRM3470','car-cclass.jpg','new','Roanoke stock — told the store Dec 5 they purchased one that day, lead still Active/New. Confirm outcome with Elias.','<span class="flag same">Flag — Confirm</span>'),
+  L('Sc Kealiher','Used 2020 Acura MDX','LLV4218B','LLV4218B.jpg','new','Roanoke — $20,707 total before fees/taxes, price focused. Get with Elias before answering on price.',F_SAME),
+  L('Preston White','New 2027 BMW M2','','car-m2.jpg','new','Shipman VA, prefers email, do not text — send availability email with price quote, price with Elias first.'),
+  L('Haley Rivera','Used 2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','new','Cheraw SC — $31K offer too far apart, effectively stalled. Keep her number in case anything changes.',F_NA+' '+F_SAME),
+  L('Felix Purvis','New 2027 BMW iX3','LLB4354','LLB4354.jpg','new','Salisbury MD — verify location first (200+ mi). Lease $1,141/mo, availability already responded.'),
+  L('Jonathan Hemler','New 2026 Volvo XC60','LLV4336','LLV4336.jpg','new','Wants a plug-in hybrid XC60 in Denim Blue — LLV4336 is a B5, not a plug-in. Do not text.'),
+  L('Charles Young','Used 2025 Mercedes-Benz GLA','LRP3634','LRP3634.jpg','new','Fort Worth TX — verify location first (200+ mi), email only.'),
+  L('Margaret Stinnett','Carfax trade — 2014 Tahoe','','','new','Trade value $3,150–$4,840, trade-in email sent Dec 3 — follow up.'),
+  L('Robert Shenigo','2027 Mercedes-Benz GLS build interest','','car-gls.jpg','new','White Stone VA — minimal contact, respect his pace. Turned off by too many messages.')
+ ],
+ soldDeals:[
+  S('Paluvai','2023 BMW X3','LLB4345A','LLB4345A.jpg','Sold Dec 5 · $1,462 total')
+ ]},
+{id:'henry',name:'Justin Henry',short:'Henry',photo:'assets/henry.jpg',color:'#39da88',
+ act:{showroom:2,phone:3,internet:3,appts:0,calls:43,texts:18},
+ sold:{units:1,total:'$10,312',front:'$7,197',back:'$3,115'},
+ note:'Top gross on the board — the Lowe X5 at $10,312. Two of his eight clients sit on the same flagged X5, LLB4210.',
+ leads:[
+  L('Name Unknown (201)','No vehicle pinned','','','working','Working — Fair Lawn NJ. Possible Ken Tucci (same phone) — verify location, identity and vehicle.'),
+  L('Abhishek Yelleni','Used 2023 BMW X3','LLB4345A','LLB4345A.jpg','new','Bellevue WA — verify location first (200+ mi). Email/call with similar X3 options we do have; do not quote the sold car.',F_NA),
+  L('Saintilien Johnson','2026 BMW X5','LLB4210','LLB4210.jpg','new','Windsor NC — loaner lease worked, get with Elias before revised numbers.',F_NA+' '+F_SAME),
+  L('Gerard Joseph Logan','2026 BMW X5','LLB4210','LLB4210.jpg','new','Buffalo NY, no email, do not text — manager confirm availability first.',F_NA+' '+F_SAME),
+  L('Hassan Ramay','Used 2026 BMW X3','LLL6442','LLL6442.jpg','new','$48,750 — ZIP 94589 unverified, replied STOP. Verify ZIP, confirm 5AU/title/in-service, no texts.'),
+  L('Martin Seay','New 2026 BMW X3','','car-x3.jpg','new','Roanoke, showroom up — affordability uncertain, get with Elias to work numbers.'),
+  L('Name Unknown (757)','No vehicle pinned','','','new','CarGurus phone lead, Hampton VA — call and get a name, email and what vehicle he wants. Call was 3 seconds.'),
+  L('Gregory Busey','Carfax trade — 2018 Mercedes-Benz GLC','','car-glc.jpg','new','$11,610, Charlottesville — trade-in email sent, follow up again this afternoon.')
+ ],
+ soldDeals:[
+  S('Mary Lowe','2027 BMW X5','LLB4372','LLB4372.jpg','Sold Dec 5 · $10,312 total')
+ ]},
+{id:'contreras',name:'Isaiah Contreras',short:'Contreras',photo:'assets/contreras.jpg',color:'#2da8ee',
+ act:{showroom:0,phone:0,internet:4,appts:5,calls:11,texts:30},
+ sold:null,
+ note:'Team-high 5 appointments created Dec 1–7. His Jill Wolfe MDX record is the one to work first for the Wolfe pair.',
+ leads:[
+  L('Jill Wolfe','Used 2020 Acura MDX','LLV4218B','LLV4218B.jpg','new','Roanoke, email only — worksheet + availability sent. Confirm Mon/Wed ~2:30 PM test drive by email; timing question with Elias + Service.',F_SAME),
+  L('David Hoskins','Used 2023 BMW X3','LLB4392A','LLB4392A.jpg','new','Rustburg VA, do not text — Sales AI availability sent, follow up by phone, confirm availability with Elias first.'),
+  L('Alexis Crespo','Used 2025 Mercedes-Benz C-Class','LLL6404','LLL6404.jpg','new','New Britain CT — verify location first (200+ mi). Asked in Spanish if available; Sales AI already responded.',F_SAME),
+  L('Debi Hofford','Used 2025 Volvo XC90','LRP3729','LRP3729.jpg','new','Richmond — replied STOP, do not text, phone/email only. Corrected price with Elias: $42,995 quoted vs $43,794 listing.'),
+  L('Abbi Altice','Carfax trade — 2013 Jeep Wrangler','','','new','Range $6,320–$10,620, Moneta VA — trade-in email sent Dec 5, follow up again this afternoon.'),
+  L('Logan Clark','Carfax trade — 2018 Toyota Tacoma (non-running)','', 'car-tacoma.jpg','new','$17,270 — trade-in email sent Dec 2, follow up again this afternoon.'),
+  L('Sultana Kareem','Carfax trade — 2014 Mazda3','','','new','$2,400 — trade-in email sent Dec 3, follow up again this afternoon.')
+ ],
+ soldDeals:[]},
+{id:'elias',name:'Elias David',short:'Elias',photo:'assets/elias.jpg',color:'#f5b83d',
+ act:{showroom:0,phone:1,internet:0,appts:0,calls:10,texts:33},
+ sold:null,
+ note:'One working client on his own book — the Holtzman X7, waiting on numbers.',
+ leads:[
+  L('Todd Holtzman','New 2027 BMW X7','LLB4376','LLB4376.jpg','new','Already emailed X7 options — get numbers ASAP.')
+ ],
+ soldDeals:[]}
+];
+function byStage(p,stage){return p.leads.filter(function(x){return x.stage===stage})}
+function esc(s){return s}
+/* ---------- track ---------- */
+var tn=document.getElementById('trackNodes');
+tn.innerHTML=STAGES.map(function(s){return '<div class="tnode"><span class="dot" style="background:'+s.color+'"></span><span class="nm" style="color:'+s.color+'">'+s.label.toUpperCase()+'</span><span class="ct">'+TRACK_COUNTS[s.id]+'</span></div>'}).join('');
+/* ---------- card builders ---------- */
+function imgTag(lead,alt){
+  if(lead.img) return '<img src="assets/'+lead.img+'" alt="'+alt+'">';
+  return '<span class="noimg">NO VEHICLE<br>PINNED</span>';
+}
+function mcell(p,stage){
+  var list= stage.id==='sold' ? p.soldDeals : byStage(p,stage.id);
+  var count=list.length;
+  if(!count) return '<div class="cell count zero"><span class="count-num">—</span></div>';
+  return '<div class="cell count"><span class="count-num" style="color:'+stage.color+'">'+count+'</span></div>';
+}
+function lcard(c,sold){
+  return '<div class="lcard'+(sold?' soldcard':'')+(c.flags?' hasflags':'')+'">'+imgTag(c,c.veh)+'<div class="li"><div class="ln">'+c.n+'</div><div class="lv">'+c.veh+(c.stock?' · '+c.stock:'')+'</div><div class="lx">'+(sold?'<span class="amt">'+c.note+'</span>':c.next)+'</div>'+(c.flags?'<div class="flags" style="margin-top:3px">'+c.flags+'</div>':'')+'</div></div>';
+}
+/* ---------- pages ---------- */
+var pagesEl=document.getElementById('pages');
+var html='';
+/* matrix page */
+html+='<section class="page" data-page="matrix" aria-label="Pipeline matrix overview"><div class="matrix">';
+html+='<div class="mrow head"><div></div>'+STAGES.map(function(s){return '<div class="mh" style="color:'+s.color+'">'+s.label+'<small>'+TRACK_COUNTS[s.id]+'</small></div>'}).join('')+'</div>';
+PEOPLE.forEach(function(p){
+  html+='<div class="mrow"><div class="person-cell"><img src="'+p.photo+'" alt="'+p.name+'"><div class="ptxt"><div class="pn" style="color:'+p.color+'">'+p.name+'</div><div class="pm">'+p.leads.length+' CLIENTS'+(p.sold?' · '+p.sold.units+' SOLD '+p.sold.total:'')+'<span class="pmx"><br>'+p.act.calls+' CALLS · '+p.act.texts+' TEXTS · '+p.act.appts+' APPTS</span></div></div></div>';
+  STAGES.forEach(function(s){ html+=mcell(p,s); });
+  html+='</div>';
+});
+html+='</div><div class="collide"><h3>⚠ Same-Car Collisions</h3><p><strong>LLL6404</strong> C-Class — Rodriguez + Crespo &nbsp;·&nbsp; <strong>LLB4353A</strong> Yukon XL — Kerr + Rivera (not available) &nbsp;·&nbsp; <strong>LLB4210</strong> X5 — Johnson + Logan (not available) &nbsp;·&nbsp; <strong>LLV4218B</strong> MDX — Kealiher + Jill Wolfe &nbsp;·&nbsp; Yelleni is on <strong>LLB4345A</strong>, sold Dec 5</p></div></section>';
+/* person pages */
+PEOPLE.forEach(function(p){
+  html+='<section class="page" data-page="'+p.id+'" aria-label="'+p.name+' pipeline"><div class="person-page"><aside class="rail"><img src="'+p.photo+'" alt="Portrait of '+p.name+'"><h2 style="color:'+p.color+'">'+p.name+'</h2><div class="role">Salesperson — Working Clients</div><div class="rail-stats">'
+    +'<div class="rstat"><span class="k">Working clients</span><span class="v">'+p.leads.length+'</span></div>'
+    +'<div class="rstat"><span class="k">Appointments</span><span class="v">'+p.act.appts+'</span></div>'
+    +'<div class="rstat"><span class="k">Calls · Dec 1–7</span><span class="v">'+p.act.calls+'</span></div>'
+    +'<div class="rstat"><span class="k">Texts · Dec 1–7</span><span class="v">'+p.act.texts+'</span></div>'
+    +(p.sold
+      ? '<div class="rstat"><span class="k">Sold MTD</span><span class="v" style="color:var(--lime)">'+p.sold.units+' units</span></div><div class="rstat"><span class="k">Gross MTD</span><span class="v" style="color:var(--lime)">'+p.sold.total+'</span></div>'
+      : '<div class="rstat"><span class="k">Internet ups</span><span class="v">'+p.act.internet+'</span></div><div class="rstat"><span class="k">Showroom / Phone</span><span class="v">'+p.act.showroom+' / '+p.act.phone+'</span></div>')
+    +'</div><p class="note">'+p.note+'</p></aside><div class="stage-cols">';
+  STAGES.forEach(function(s){
+    var list= s.id==='sold' ? p.soldDeals : byStage(p,s.id);
+    html+='<div class="scol"><div class="scol-head"><span class="nm" style="color:'+s.color+'">'+s.label+'</span><span class="ct">'+list.length+'</span></div><div class="scol-body'+(list.length>=7?' compact':'')+'">';
+    if(!list.length) html+='<div class="scol-empty">NONE</div>';
+    list.forEach(function(c){ html+=lcard(c, s.id==='sold'); });
+    html+='</div></div>';
+  });
+  html+='</div></div></section>';
+});
+pagesEl.innerHTML=html;
+/* ---------- saved boards (monthly archive, same pattern as the BLL War Room) ----------
+   The LIVE board is the current month and stays on top. At month-end rollover the
+   finished month is added to SAVED_BOARDS as status:'frozen' with a SNAPSHOTS entry
+   holding its data and sold-car photos exactly as they stood; frozen boards never
+   refresh. December 2026 is the first month and is registered here as the live board. */
+var SAVED_BOARDS=[
+ {id:'2026-12',label:'December 2026',status:'live'}
+];
+var SNAPSHOTS={};
+var boardSelect=document.getElementById('boardSelect');
+function syncBoardSelect(id){
+  if(boardSelect) boardSelect.value=id;
+}
+function renderBoardOptions(){
+  if(!boardSelect) return;
+  var cur=boardSelect.value;
+  boardSelect.innerHTML=SAVED_BOARDS.map(function(b){
+    var live=b.status==='live';
+    return '<option value="'+b.id+'">'+b.label+(live?' — Live':' — Saved')+'</option>';
+  }).join('');
+  /* keep live as default if current value is gone */
+  var has=SAVED_BOARDS.some(function(b){return b.id===cur});
+  boardSelect.value=has?cur:'2026-12';
+}
+renderBoardOptions();
+function openSnapshot(id){
+  var snap=SNAPSHOTS[id]; if(!snap) return;
+  syncBoardSelect(id);
+  document.getElementById('snapTitle').textContent=snap.label+' — Saved Board';
+  document.getElementById('snapSub').textContent='Frozen snapshot · '+snap.pulled+' · Does not refresh';
+  document.getElementById('snapGrid').innerHTML=snap.people.map(function(p){
+    return '<div class="snap-person"><div class="spn" style="color:'+p.color+'">'+p.name+'</div><div class="spm">'+p.clients+' CLIENTS · '+p.appts+' APPTS<br>'+p.calls+' CALLS · '+p.texts+' TEXTS'+(p.sold?' · SOLD '+p.sold:'')+'</div></div>';
+  }).join('');
+  document.getElementById('snapSold').innerHTML=snap.soldDeals.map(function(d){
+    return '<div class="snap-sold"><img src="assets/'+d.img+'" alt="'+d.veh+'"><div><div class="ssn">'+d.n+'</div><div class="ssv">'+d.veh+(d.stock?' · '+d.stock:'')+'</div><div class="ssnote">'+d.note+'</div></div></div>';
+  }).join('');
+  document.getElementById('snapOverlay').classList.add('open');
+  document.getElementById('snapClose').focus();
+}
+function closeSnapshot(){
+  document.getElementById('snapOverlay').classList.remove('open');
+  syncBoardSelect('2026-12');
+}
+function switchBoard(id){
+  var board=null; SAVED_BOARDS.forEach(function(x){ if(x.id===id) board=x; });
+  if(!board) return;
+  syncBoardSelect(id);
+  if(board.status==='live'){ document.getElementById('snapOverlay').classList.remove('open'); if(typeof show==='function') show(0); }
+  else openSnapshot(board.id);
+}
+document.getElementById('snapClose').addEventListener('click',closeSnapshot);
+document.getElementById('snapOverlay').addEventListener('click',function(e){ if(e.target===this) closeSnapshot(); });
+if(boardSelect) boardSelect.addEventListener('change',function(){ switchBoard(this.value); });
+/* ---------- cycle ---------- */
+var ORDER=['matrix'].concat(PEOPLE.map(function(p){return p.id}));
+var LABELS={matrix:'Overview — All Salespeople'};
+PEOPLE.forEach(function(p){LABELS[p.id]=p.name+' — '+p.leads.length+' clients'});
+var DUR=30000, idx=0, paused=false, startT=Date.now(), raf=null;
+var pageEls={}; document.querySelectorAll('.page').forEach(function(el){pageEls[el.dataset.page]=el});
+var thumbsEl=document.getElementById('thumbs');
+thumbsEl.innerHTML=ORDER.map(function(id,i){
+  if(id==='matrix') return '<button type="button" class="thumb" data-go="'+i+'"><span>▦ OVERVIEW</span></button>';
+  var p=PEOPLE.filter(function(x){return x.id===id})[0];
+  return '<button type="button" class="thumb" data-go="'+i+'"><img src="'+p.photo+'" alt=""><span>'+p.short.toUpperCase()+'</span></button>';
+}).join('');
+function setTrack(pageId){
+  var order=['new','working','engaged','negotiation','appointment','sold'];
+  var upto = pageId==='matrix' ? 5 : 5;
+  document.getElementById('trackFill').style.width=(upto/(order.length-1)*100)+'%';
+  document.getElementById('trackCar').style.left=(upto/(order.length-1)*100)+'%';
+}
+function show(i){
+  idx=(i+ORDER.length)%ORDER.length;
+  ORDER.forEach(function(id,j){ pageEls[id].classList.toggle('active', j===idx); pageEls[id].classList.toggle('before', j<idx); });
+  document.querySelectorAll('.thumb').forEach(function(t,j){ t.classList.toggle('on', j===idx); });
+  document.getElementById('nowLabel').textContent=LABELS[ORDER[idx]];
+  document.getElementById('nextLabel').textContent=LABELS[ORDER[(idx+1)%ORDER.length]];
+  setTrack(ORDER[idx]);
+  startT=Date.now();
+}
+function tick(){
+  if(!paused){
+    var el=Date.now()-startT, pct=Math.min(100, el/DUR*100);
+    document.getElementById('progFill').style.width=pct+'%';
+    if(el>=DUR) show(idx+1);
+  }
+  raf=requestAnimationFrame(tick);
+}
+document.getElementById('nextBtn').addEventListener('click',function(){show(idx+1)});
+document.getElementById('prevBtn').addEventListener('click',function(){show(idx-1)});
+var pauseBtn=document.getElementById('pauseBtn');
+function setPaused(v){ paused=v; pauseBtn.textContent=paused?'▶':'❚❚'; pauseBtn.setAttribute('aria-label', paused?'Resume auto-cycle':'Pause auto-cycle'); if(!paused) startT=Date.now()-(parseFloat(document.getElementById('progFill').style.width)||0)/100*DUR; }
+pauseBtn.addEventListener('click',function(){setPaused(!paused)});
+thumbsEl.addEventListener('click',function(e){ var b=e.target.closest('[data-go]'); if(b) show(parseInt(b.dataset.go,10)); });
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&document.getElementById('snapOverlay').classList.contains('open')){closeSnapshot();return}
+  if(e.key==='ArrowRight'){show(idx+1)}
+  else if(e.key==='ArrowLeft'){show(idx-1)}
+  else if(e.key===' '&&document.activeElement===document.body){e.preventDefault();setPaused(!paused)}
+});
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ setPaused(true); }
+show(0); tick();
+var nb=document.getElementById('nextBtn'); if(document.documentElement.dataset.hatchTarget==='tv'&&nb) nb.focus();
+</script>
+</body>
+</html>
