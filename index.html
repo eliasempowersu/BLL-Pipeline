@@ -283,6 +283,49 @@ html[data-hatch-target="tv"] .collide{display:none}
   .thumb span{display:none}
   .thumb{padding:4px}
 }
+/* ---------- phone landscape (short viewport, ~900x400) ----------
+   The fit-to-screen layout above assumes a tall 16:9 stage. On a phone held
+   sideways the fixed header/tiles/track/footer leave the matrix only ~100px,
+   so its rows shrink below their content and the count numbers and stage
+   headers spill out of their cells and paint over the collisions strip.
+   Here the page stops fitting-to-height and flows top-to-bottom instead:
+   collisions strip first, then the matrix at natural row heights, with the
+   page scrolling. TV (960x540, taller than this query) is unaffected. */
+@media (orientation:landscape) and (max-height:520px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100dvh;padding:10px 14px;gap:8px}
+  .topbar{height:62px}
+  .tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tile{padding:7px 10px 8px}
+  .tile .v{font-size:26px}
+  .tile .c{display:none}
+  .track{padding:6px 14px 8px}
+  .track-line{margin:12px 6px 6px}
+  .pages{flex:none;min-height:0}
+  .page{position:relative;inset:auto;display:none;transform:none;min-height:0}
+  .page.active{display:flex;opacity:1;visibility:visible;transform:none}
+  .page.before{transform:none}
+  .collide{order:-1;margin:0 0 8px;flex-wrap:wrap}
+  .collide p{-webkit-line-clamp:3}
+  .matrix{flex:none;grid-template-rows:auto repeat(5,minmax(72px,auto));gap:6px;min-height:0}
+  .mrow{grid-template-columns:178px repeat(6,minmax(0,1fr));gap:6px}
+  .mrow.head{display:grid}
+  .person-cell{grid-column:auto;padding:6px 8px}
+  .person-cell img{width:44px;height:44px}
+  .person-cell .pn{font-size:15px}
+  .person-cell .pm{font-size:9px;line-height:1.3}
+  .person-cell .pmx{display:none}
+  .cell{min-height:0}
+  .cell.count .count-num{font-size:38px}
+  .cell.count.zero .count-num{font-size:22px}
+  .person-page{grid-template-columns:190px minmax(0,1fr);flex:none}
+  .rail img{flex:none}
+  .stage-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scol-body{overflow:visible}
+  .cyclebar{flex-wrap:wrap}
+  .thumb span{display:none}
+  .thumb{padding:4px}
+}
 @media (prefers-reduced-motion:reduce){
   .page{transition:none}
   .track-fill,.track-car{transition:none}
