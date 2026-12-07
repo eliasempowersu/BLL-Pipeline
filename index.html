@@ -112,14 +112,21 @@ button{font:inherit;color:inherit}
 /* ---------- person pages ---------- */
 .person-page{flex:1;display:grid;grid-template-columns:288px minmax(0,1fr);gap:12px;min-height:0}
 .rail{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.rail img{width:100%;flex:0 1 auto;min-height:0;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0%;background:#0c1424;border-radius:12px;display:block;align-self:flex-start}
+/* Portrait frame: the wrapper takes whatever vertical space the rail has left
+   after the name, role and stat cards, and the photo is sized BY HEIGHT inside
+   it (width follows the photo's natural ~3:4 ratio). The portrait can never be
+   flex-squished into a wide/short band again — on short viewports (TV, Silk)
+   it simply renders smaller at full length, top-anchored, and the name and
+   cards below it always keep their full height. */
+.rail-photo{flex:1 1 auto;min-height:0;position:relative}
+.rail img{position:absolute;top:0;left:0;height:100%;width:auto;max-width:100%;object-fit:cover;object-position:50% 0%;background:#0c1424;border-radius:12px;display:block}
 .rail h2{margin:12px 0 0;font-size:clamp(24px,2.2vw,34px);line-height:1;font-weight:700}
 .rail .role{color:var(--muted);font:600 clamp(9px,.8vw,11px)/1.4 "IBM Plex Mono",monospace;letter-spacing:.16em;margin-top:5px;text-transform:uppercase}
 .rail-stats{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rstat{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .rstat .k{display:block;color:var(--muted);font:600 8.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
 .rstat .v{display:block;font-size:clamp(19px,1.8vw,27px);font-weight:700;line-height:1.05;margin-top:3px}
-.rail .note{margin-top:auto;padding-top:12px;color:var(--muted);font-size:clamp(11px,1vw,14px);line-height:1.4}
+.rail .note{margin-top:0;padding-top:12px;color:var(--muted);font-size:clamp(11px,1vw,14px);line-height:1.4}
 .stage-cols{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;min-height:0}
 .scol{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
 .scol-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:2px 2px 0}
@@ -254,6 +261,16 @@ html[data-hatch-target="tv"] .cell.count.zero .count-num{font-size:18px}
 html[data-hatch-target="tv"] .rail-stats{gap:5px;margin-top:8px}
 html[data-hatch-target="tv"] .track{padding:6px 14px 8px}
 html[data-hatch-target="tv"] .collide{display:none}
+/* TV rail: compact the name/role/stats so the portrait frame above them keeps
+   as much of the rail's height as possible (the photo itself is height-sized
+   by the .rail-photo rules — never stretched or squeezed out of ratio). */
+html[data-hatch-target="tv"] .rail-photo{min-height:72px}
+html[data-hatch-target="tv"] .rail h2{margin-top:7px}
+html[data-hatch-target="tv"] .rail .role{margin-top:3px}
+html[data-hatch-target="tv"] .rail-stats{margin-top:7px;gap:4px}
+html[data-hatch-target="tv"] .rstat{padding:4px 7px}
+html[data-hatch-target="tv"] .rstat .k{font-size:7.5px}
+html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
 /* ---------- small screens ---------- */
 @media (max-width:900px){
   body{overflow:auto}
@@ -273,7 +290,7 @@ html[data-hatch-target="tv"] .collide{display:none}
   .person-cell{grid-column:1/-1}
   .cell{min-height:86px}
   .person-page{grid-template-columns:1fr}
-  .rail img{flex:none;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 0%}
+  .rail-photo{flex:none;width:100%;aspect-ratio:3/4}
   .stage-cols{grid-template-columns:1fr}
   .scol-body{overflow:visible}
   .tnode .nm{font-size:8px;letter-spacing:.03em}
@@ -319,7 +336,7 @@ html[data-hatch-target="tv"] .collide{display:none}
   .cell.count .count-num{font-size:38px}
   .cell.count.zero .count-num{font-size:22px}
   .person-page{grid-template-columns:190px minmax(0,1fr);flex:none}
-  .rail img{flex:none}
+  .rail-photo{flex:none;width:100%;aspect-ratio:3/4}
   .stage-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
   .scol-body{overflow:visible}
   .cyclebar{flex-wrap:wrap}
@@ -520,7 +537,7 @@ PEOPLE.forEach(function(p){
 html+='</div><div class="collide"><h3>⚠ Same-Car Collisions</h3><p><strong>LLL6404</strong> C-Class — Rodriguez + Crespo &nbsp;·&nbsp; <strong>LLB4353A</strong> Yukon XL — Kerr + Rivera (not available) &nbsp;·&nbsp; <strong>LLB4210</strong> X5 — Johnson + Logan (not available) &nbsp;·&nbsp; <strong>LLV4218B</strong> MDX — Kealiher + Jill Wolfe &nbsp;·&nbsp; Yelleni is on <strong>LLB4345A</strong>, sold Dec 5</p></div></section>';
 /* person pages */
 PEOPLE.forEach(function(p){
-  html+='<section class="page" data-page="'+p.id+'" aria-label="'+p.name+' pipeline"><div class="person-page"><aside class="rail"><img src="'+p.photo+'" alt="Portrait of '+p.name+'"><h2 style="color:'+p.color+'">'+p.name+'</h2><div class="role">Salesperson — Working Clients</div><div class="rail-stats">'
+  html+='<section class="page" data-page="'+p.id+'" aria-label="'+p.name+' pipeline"><div class="person-page"><aside class="rail"><div class="rail-photo"><img src="'+p.photo+'" alt="Portrait of '+p.name+'"></div><h2 style="color:'+p.color+'">'+p.name+'</h2><div class="role">Salesperson — Working Clients</div><div class="rail-stats">'
     +'<div class="rstat"><span class="k">Working clients</span><span class="v">'+p.leads.length+'</span></div>'
     +'<div class="rstat"><span class="k">Appointments</span><span class="v">'+p.act.appts+'</span></div>'
     +'<div class="rstat"><span class="k">Calls · Dec 1–7</span><span class="v">'+p.act.calls+'</span></div>'
