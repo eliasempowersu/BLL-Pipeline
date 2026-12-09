@@ -380,7 +380,7 @@ html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
     <div class="tile"><span class="k">Working clients</span><span class="v">48</span><span class="c">Active — Dec 1–8 eLEADS pull</span></div>
     <div class="tile"><span class="k">New — not contacted</span><span class="v v-red">36</span><span class="c">Of 55 in Report Builder</span></div>
     <div class="tile"><span class="k">Appointments created</span><span class="v v-cyan">10</span><span class="c">Dec 1–8 · team total</span></div>
-    <div class="tile"><span class="k">Sold MTD</span><span class="v v-lime">7 <small>units</small></span><span class="c">$14,118 total gross</span></div>
+    <div class="tile"><span class="k">Sold MTD</span><span class="v v-lime">8 <small>units</small></span><span class="c">$17,013 total gross</span></div>
     <div class="tile"><span class="k">Calls / Texts MTD</span><span class="v">267 <small>/ 521</small></span><span class="c">Purple Cloud · Dec 1–8</span></div>
   </section>
 
@@ -425,11 +425,11 @@ var STAGES=[
 ];
 /* Pipeline counts — eLEADS Customer Engagement report, Dec 1–8 lead-ins, store 8890
    (55 December clients): New 36 · Working 9 · Customer Engaged 2 · Manager Review 1
-   (shown in Negotiation) · Appointment 0 · Negotiation 0 · Sold 2 (lead-in basis:
-   Jill Wolfe delivered + Mary Lowe DMS, both Henry) · Inactive 5 · Active total 48.
-   The Sold MTD tile (7 units / $14,118) is the December sales-log ruler and stays
-   separate from this pipeline Sold count of 2 — the two are not merged. */
-var TRACK_COUNTS={new:36,working:9,engaged:2,negotiation:1,appointment:0,sold:2};
+   (shown in Negotiation) · Appointment 0 · Negotiation 0 · Inactive 5 · Active total 48.
+   Sold follows the December sales log (owner-verified Dec 8): 8 deals totaling
+   $17,013 front+back — Arabi 4, Henry 2, Ripley 2 — so the track Sold count, the
+   overview Sold column and the Sold MTD tile (8 units / $17,013) all read 8. */
+var TRACK_COUNTS={new:36,working:9,engaged:2,negotiation:1,appointment:0,sold:8};
 var F_MGR='<span class="flag mgr">Manager Review</span>';
 var F_NA='<span class="flag na">Not Available</span>';
 var F_SAME='<span class="flag same">Same Car ×2</span>';
@@ -439,7 +439,7 @@ function S(n,veh,stock,img,note){return {n:n,veh:veh,stock:stock,img:img,note:no
 var PEOPLE=[
 {id:'ripley',name:'David Ripley',short:'Ripley',photo:'assets/ripley.jpg',color:'#31a9f4',
  act:{showroom:3,phone:3,internet:11,appts:1,calls:69,texts:275},
- total:17,pipe:{new:9,working:4,engaged:1,negotiation:1,appointment:0,sold:0,inactive:2},
+ total:17,pipe:{new:9,working:4,engaged:1,negotiation:1,appointment:0,sold:2,inactive:2},
  sold:{units:2,total:'$637',front:'$487',back:'$150'},
  note:'Largest book on the board — 15 working clients, 2 already sold in December.',
  leads:[
@@ -465,9 +465,9 @@ var PEOPLE=[
  ]},
 {id:'arabi',name:'Pirooz Arabi',short:'Arabi',photo:'assets/arabi.jpg',color:'#ff7626',
  act:{showroom:3,phone:3,internet:8,appts:3,calls:49,texts:60},
- total:15,pipe:{new:12,working:3,engaged:0,negotiation:0,appointment:0,sold:0,inactive:0},
- sold:{units:3,total:'$746',front:'-$826',back:'$1,572'},
- note:'15 working clients, 3 sold — the Husted X3 (deal 114470) closed Dec 8 at $52,995, gross -$715.76. Alabood\u2019s XM deal is in the Dec 7 sales log, but his eLEADS lead still shows Active/New, so he stays on the list.',
+ total:15,pipe:{new:12,working:3,engaged:0,negotiation:0,appointment:0,sold:4,inactive:0},
+ sold:{units:4,total:'$3,641',front:'$2,069',back:'$1,572'},
+ note:'15 working clients, 4 sold — the Gauger XC90 (deal 114471) closed Dec 8 at $76,495, gross +$2,895, and the Husted X3 (deal 114470) closed Dec 8 at $52,995, gross -$715.76. Alabood\u2019s XM deal is in the Dec 7 sales log, but his eLEADS lead still shows Active/New, so he stays on the list.',
  leads:[
   L('Ken Tucci','No vehicle pinned','','','working','Working — NJ. Manager lease numbers ASAP.'),
   L('Ahmed Alabood','Used 2026 BMW XM','LLB4039','LLB4039.jpg','new','Midlothian VA — lot up Dec 7. Sales log shows deal #114466 on this car Dec 7, but eLEADS still shows the lead Active/New — follow up today, confirm the next step from the visit, get with Elias on any price or availability question before quoting.',F_SOLD),
@@ -488,7 +488,8 @@ var PEOPLE=[
  soldDeals:[
   S('Paluvai','2023 BMW X3','LLB4345A','LLB4345A.jpg','Sold Dec 5 · $1,462 total'),
   S('Alabood','2026 BMW XM','LLB4039','LLB4039.jpg','Sold Dec 7 · $0 total'),
-  S('Husted','2026 BMW X3','LLL6440','car-x3.jpg','Sold Dec 8 · Deal 114470 · $52,995 · -$716 total')
+  S('Husted','2026 BMW X3','LLL6440','car-x3.jpg','Sold Dec 8 · Deal 114470 · $52,995 · -$716 total'),
+  S('Gauger','2027 Volvo XC90','LLV4402','car-xc90.jpg','Sold Dec 8 · Deal 114471 · $76,495 · +$2,895 total')
  ]},
 {id:'henry',name:'Justin Henry',short:'Henry',photo:'assets/henry.jpg',color:'#39da88',
  act:{showroom:2,phone:5,internet:7,appts:0,calls:63,texts:28},
@@ -551,9 +552,9 @@ function imgTag(lead,alt){
   return '<span class="noimg">NO VEHICLE<br>PINNED</span>';
 }
 function mcell(p,stage){
-  /* Matrix counts are the eLEADS report totals per person (p.pipe), Dec 1–8 pull —
-     the Sold column here is the pipeline Sold ruler (2, both Henry), separate from
-     the sales-log deals listed on each person's page and the Sold MTD tile. */
+  /* Matrix counts are the eLEADS report totals per person (p.pipe), Dec 1–8 pull.
+     The Sold column follows the December sales log per person (Arabi 4, Henry 2,
+     Ripley 2) and sums to 8, matching the Sold MTD tile and each person's page. */
   var count=(p.pipe&&typeof p.pipe[stage.id]==='number') ? p.pipe[stage.id]
     : (stage.id==='sold' ? p.soldDeals.length : byStage(p,stage.id).length);
   if(!count) return '<div class="cell count zero"><span class="count-num">—</span></div>';
@@ -577,7 +578,7 @@ html+='</div><div class="collide"><h3>⚠ Same-Car Collisions</h3><p><strong>LLL
 /* person pages */
 PEOPLE.forEach(function(p){
   html+='<section class="page" data-page="'+p.id+'" aria-label="'+p.name+' pipeline"><div class="person-page"><aside class="rail"><div class="rail-photo"><img src="'+p.photo+'" alt="Portrait of '+p.name+'"></div><h2 style="color:'+p.color+'">'+p.name+'</h2><div class="role">Salesperson — Working Clients</div><div class="rail-stats">'
-    +'<div class="rstat"><span class="k">Working clients</span><span class="v">'+p.leads.length+'</span></div>'
+    +'<div class="rstat"><span class="k">Working clients</span><span class="v">'+(p.total||p.leads.length)+'</span></div>'
     +'<div class="rstat"><span class="k">Appointments</span><span class="v">'+p.act.appts+'</span></div>'
     +'<div class="rstat"><span class="k">Calls · Dec 1–8</span><span class="v">'+p.act.calls+'</span></div>'
     +'<div class="rstat"><span class="k">Texts · Dec 1–8</span><span class="v">'+p.act.texts+'</span></div>'
@@ -587,7 +588,10 @@ PEOPLE.forEach(function(p){
     +'</div><p class="note">'+p.note+'</p></aside><div class="stage-cols">';
   STAGES.forEach(function(s){
     var list= s.id==='sold' ? p.soldDeals : byStage(p,s.id);
-    html+='<div class="scol"><div class="scol-head"><span class="nm" style="color:'+s.color+'">'+s.label+'</span><span class="ct">'+list.length+'</span></div><div class="scol-body'+(list.length>=7?' compact':'')+'">';
+    /* Detail-panel stage counts read from the same Dec 1–8 report totals (p.pipe)
+       as the overview rows, so the two views never disagree. */
+    var dct=(p.pipe&&typeof p.pipe[s.id]==='number') ? p.pipe[s.id] : list.length;
+    html+='<div class="scol"><div class="scol-head"><span class="nm" style="color:'+s.color+'">'+s.label+'</span><span class="ct">'+dct+'</span></div><div class="scol-body'+(list.length>=7?' compact':'')+'">';
     if(!list.length) html+='<div class="scol-empty">NONE</div>';
     list.forEach(function(c){ html+=lcard(c, s.id==='sold'); });
     html+='</div></div>';
