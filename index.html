@@ -377,11 +377,11 @@ html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
   </header>
 
   <section class="tiles" aria-label="Store summary">
-    <div class="tile"><span class="k">Working clients</span><span class="v">52</span><span class="c">Active — Dec 1–8 eLEADS pull</span></div>
-    <div class="tile"><span class="k">New — not contacted</span><span class="v v-red">45</span><span class="c">Of 56 in Report Builder</span></div>
+    <div class="tile"><span class="k">Working clients</span><span class="v">48</span><span class="c">Active — Dec 1–8 eLEADS pull</span></div>
+    <div class="tile"><span class="k">New — not contacted</span><span class="v v-red">36</span><span class="c">Of 55 in Report Builder</span></div>
     <div class="tile"><span class="k">Appointments created</span><span class="v v-cyan">10</span><span class="c">Dec 1–8 · team total</span></div>
-    <div class="tile"><span class="k">Sold MTD</span><span class="v v-lime">6 <small>units</small></span><span class="c">$14,833 total gross</span></div>
-    <div class="tile"><span class="k">Calls / Texts MTD</span><span class="v">154 <small>/ 395</small></span><span class="c">Purple Cloud · Dec 1–7</span></div>
+    <div class="tile"><span class="k">Sold MTD</span><span class="v v-lime">7 <small>units</small></span><span class="c">$14,118 total gross</span></div>
+    <div class="tile"><span class="k">Calls / Texts MTD</span><span class="v">267 <small>/ 521</small></span><span class="c">Purple Cloud · Dec 1–8</span></div>
   </section>
 
   <section class="track" aria-label="Pipeline stage track">
@@ -402,7 +402,7 @@ html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
       <div class="cycle-label upnext">Up next<strong id="nextLabel">—</strong></div>
       <button type="button" class="fsbtn" id="fsBtn" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
     </div>
-    <p class="footstamp">SOURCE: BLL WAR ROOM — SALES PEOPLE TAB · SOLD UNITS + ACTIVITY + WORKING CLIENTS · DEC 1–8, 2026 · PULLED DEC 8, 2026 · PURPLE CLOUD CALLS/TEXTS DEC 1–7 (DEC 8 SIGN-IN BLOCKED) · CAR PHOTOS ARE THE DEALERSLINK TITLE PHOTO FOR EACH STOCKED CAR · SOLD-CAR PHOTOS ARE LOCAL ARCHIVED COPIES, KEPT ON THE BOARD THROUGH DEC 31, 2026 · MODEL IMAGE SHOWN ONLY WHERE NO STOCK PHOTO EXISTS</p>
+    <p class="footstamp">SOURCE: BLL WAR ROOM — SALES PEOPLE TAB · SOLD UNITS + ACTIVITY + WORKING CLIENTS · DEC 1–8, 2026 · PULLED DEC 8, 2026 · PURPLE CLOUD CALLS/TEXTS DEC 1–8 · CAR PHOTOS ARE THE DEALERSLINK TITLE PHOTO FOR EACH STOCKED CAR · SOLD-CAR PHOTOS ARE LOCAL ARCHIVED COPIES, KEPT ON THE BOARD THROUGH DEC 31, 2026 · MODEL IMAGE SHOWN ONLY WHERE NO STOCK PHOTO EXISTS</p>
   </footer>
 </div>
 <div class="snap-overlay" id="snapOverlay" role="dialog" aria-modal="true" aria-labelledby="snapTitle">
@@ -423,10 +423,13 @@ var STAGES=[
  {id:'appointment',label:'Appointment',color:'#31a9f4'},
  {id:'sold',label:'Sold',color:'#39da88'}
 ];
-/* Stage counts as shown on the War Room Sales People tab (Report Builder pop. 56):
-   New-Not Contacted 45 · Working 5 · Manager Review 1 (shown in Negotiation) ·
-   Engaged 1 · Appointment 0 · Sold column shows December's 6 sold deals. */
-var TRACK_COUNTS={new:45,working:5,engaged:1,negotiation:1,appointment:0,sold:6};
+/* Pipeline counts — eLEADS Customer Engagement report, Dec 1–8 lead-ins, store 8890
+   (55 December clients): New 36 · Working 9 · Customer Engaged 2 · Manager Review 1
+   (shown in Negotiation) · Appointment 0 · Negotiation 0 · Sold 2 (lead-in basis:
+   Jill Wolfe delivered + Mary Lowe DMS, both Henry) · Inactive 5 · Active total 48.
+   The Sold MTD tile (7 units / $14,118) is the December sales-log ruler and stays
+   separate from this pipeline Sold count of 2 — the two are not merged. */
+var TRACK_COUNTS={new:36,working:9,engaged:2,negotiation:1,appointment:0,sold:2};
 var F_MGR='<span class="flag mgr">Manager Review</span>';
 var F_NA='<span class="flag na">Not Available</span>';
 var F_SAME='<span class="flag same">Same Car ×2</span>';
@@ -435,7 +438,8 @@ function L(n,veh,stock,img,stage,next,flags){return {n:n,veh:veh,stock:stock,img
 function S(n,veh,stock,img,note){return {n:n,veh:veh,stock:stock,img:img,note:note}}
 var PEOPLE=[
 {id:'ripley',name:'David Ripley',short:'Ripley',photo:'assets/ripley.jpg',color:'#31a9f4',
- act:{showroom:3,phone:3,internet:11,appts:1,calls:40,texts:240},
+ act:{showroom:3,phone:3,internet:11,appts:1,calls:69,texts:275},
+ total:17,pipe:{new:9,working:4,engaged:1,negotiation:1,appointment:0,sold:0,inactive:2},
  sold:{units:2,total:'$637',front:'$487',back:'$150'},
  note:'Largest book on the board — 15 working clients, 2 already sold in December.',
  leads:[
@@ -460,7 +464,8 @@ var PEOPLE=[
   S('Morcom','2026 Volvo XC90','LRV2376','car-xc90.jpg','Sold Dec 5 · $117 total')
  ]},
 {id:'arabi',name:'Pirooz Arabi',short:'Arabi',photo:'assets/arabi.jpg',color:'#ff7626',
- act:{showroom:3,phone:3,internet:8,appts:3,calls:33,texts:68},
+ act:{showroom:3,phone:3,internet:8,appts:3,calls:49,texts:60},
+ total:15,pipe:{new:12,working:3,engaged:0,negotiation:0,appointment:0,sold:0,inactive:0},
  sold:{units:2,total:'$1,462',front:'-$110',back:'$1,572'},
  note:'15 working clients, 2 sold — Alabood\u2019s XM deal is in the Dec 7 sales log, but his eLEADS lead still shows Active/New, so he stays on the list.',
  leads:[
@@ -485,7 +490,8 @@ var PEOPLE=[
   S('Alabood','2026 BMW XM','LLB4039','LLB4039.jpg','Sold Dec 7 · $0 total')
  ]},
 {id:'henry',name:'Justin Henry',short:'Henry',photo:'assets/henry.jpg',color:'#39da88',
- act:{showroom:2,phone:5,internet:7,appts:0,calls:43,texts:18},
+ act:{showroom:2,phone:5,internet:7,appts:0,calls:63,texts:28},
+ total:15,pipe:{new:8,working:2,engaged:0,negotiation:0,appointment:0,sold:2,inactive:3},
  sold:{units:2,total:'$12,735',front:'$9,619',back:'$3,115'},
  note:'Top gross on the board — 2 sold for $12,735, led by the Lowe X5 at $10,312. Wolfe\u2019s QX60 deal is in the Dec 7 sales log, but her eLEADS lead still shows Active/New, so she stays on the list.',
  leads:[
@@ -508,7 +514,8 @@ var PEOPLE=[
   S('Wolfe','2022 Infiniti QX60','LRL3788A','car-qx60.jpg','Sold Dec 7 · $2,422 total')
  ]},
 {id:'contreras',name:'Isaiah Contreras',short:'Contreras',photo:'assets/contreras.jpg',color:'#2da8ee',
- act:{showroom:0,phone:1,internet:4,appts:5,calls:11,texts:30},
+ act:{showroom:0,phone:1,internet:4,appts:5,calls:45,texts:96},
+ total:7,pipe:{new:7,working:0,engaged:0,negotiation:0,appointment:0,sold:0,inactive:0},
  sold:null,
  note:'Team-high 5 appointments created Dec 1–8. His Jill Wolfe MDX record is the one to work first for the Wolfe pair.',
  leads:[
@@ -523,7 +530,8 @@ var PEOPLE=[
  ],
  soldDeals:[]},
 {id:'elias',name:'Elias David',short:'Elias',photo:'assets/elias.jpg',color:'#f5b83d',
- act:{showroom:0,phone:1,internet:0,appts:0,calls:10,texts:33},
+ act:{showroom:0,phone:1,internet:0,appts:0,calls:41,texts:62},
+ total:1,pipe:{new:0,working:0,engaged:1,negotiation:0,appointment:0,sold:0,inactive:0},
  sold:null,
  note:'One working client on his own book — the Holtzman X7, Engaged and waiting on numbers.',
  leads:[
@@ -542,8 +550,11 @@ function imgTag(lead,alt){
   return '<span class="noimg">NO VEHICLE<br>PINNED</span>';
 }
 function mcell(p,stage){
-  var list= stage.id==='sold' ? p.soldDeals : byStage(p,stage.id);
-  var count=list.length;
+  /* Matrix counts are the eLEADS report totals per person (p.pipe), Dec 1–8 pull —
+     the Sold column here is the pipeline Sold ruler (2, both Henry), separate from
+     the sales-log deals listed on each person's page and the Sold MTD tile. */
+  var count=(p.pipe&&typeof p.pipe[stage.id]==='number') ? p.pipe[stage.id]
+    : (stage.id==='sold' ? p.soldDeals.length : byStage(p,stage.id).length);
   if(!count) return '<div class="cell count zero"><span class="count-num">—</span></div>';
   return '<div class="cell count"><span class="count-num" style="color:'+stage.color+'">'+count+'</span></div>';
 }
@@ -557,7 +568,7 @@ var html='';
 html+='<section class="page" data-page="matrix" aria-label="Pipeline matrix overview"><div class="matrix">';
 html+='<div class="mrow head"><div></div>'+STAGES.map(function(s){return '<div class="mh" style="color:'+s.color+'">'+s.label+'<small>'+TRACK_COUNTS[s.id]+'</small></div>'}).join('')+'</div>';
 PEOPLE.forEach(function(p){
-  html+='<div class="mrow"><div class="person-cell"><img src="'+p.photo+'" alt="'+p.name+'"><div class="ptxt"><div class="pn" style="color:'+p.color+'">'+p.name+'</div><div class="pm">'+p.leads.length+' CLIENTS'+(p.sold?' · '+p.sold.units+' SOLD '+p.sold.total:'')+'<span class="pmx"><br>'+p.act.calls+' CALLS · '+p.act.texts+' TEXTS · '+p.act.appts+' APPTS</span></div></div></div>';
+  html+='<div class="mrow"><div class="person-cell"><img src="'+p.photo+'" alt="'+p.name+'"><div class="ptxt"><div class="pn" style="color:'+p.color+'">'+p.name+'</div><div class="pm">'+(p.total||p.leads.length)+' CLIENTS'+(p.sold?' · '+p.sold.units+' SOLD '+p.sold.total:'')+'<span class="pmx"><br>'+p.act.calls+' CALLS · '+p.act.texts+' TEXTS · '+p.act.appts+' APPTS</span></div></div></div>';
   STAGES.forEach(function(s){ html+=mcell(p,s); });
   html+='</div>';
 });
@@ -567,8 +578,8 @@ PEOPLE.forEach(function(p){
   html+='<section class="page" data-page="'+p.id+'" aria-label="'+p.name+' pipeline"><div class="person-page"><aside class="rail"><div class="rail-photo"><img src="'+p.photo+'" alt="Portrait of '+p.name+'"></div><h2 style="color:'+p.color+'">'+p.name+'</h2><div class="role">Salesperson — Working Clients</div><div class="rail-stats">'
     +'<div class="rstat"><span class="k">Working clients</span><span class="v">'+p.leads.length+'</span></div>'
     +'<div class="rstat"><span class="k">Appointments</span><span class="v">'+p.act.appts+'</span></div>'
-    +'<div class="rstat"><span class="k">Calls · Dec 1–7</span><span class="v">'+p.act.calls+'</span></div>'
-    +'<div class="rstat"><span class="k">Texts · Dec 1–7</span><span class="v">'+p.act.texts+'</span></div>'
+    +'<div class="rstat"><span class="k">Calls · Dec 1–8</span><span class="v">'+p.act.calls+'</span></div>'
+    +'<div class="rstat"><span class="k">Texts · Dec 1–8</span><span class="v">'+p.act.texts+'</span></div>'
     +(p.sold
       ? '<div class="rstat"><span class="k">Sold MTD</span><span class="v" style="color:var(--lime)">'+p.sold.units+' units</span></div><div class="rstat"><span class="k">Gross MTD</span><span class="v" style="color:var(--lime)">'+p.sold.total+'</span></div>'
       : '<div class="rstat"><span class="k">Internet ups</span><span class="v">'+p.act.internet+'</span></div><div class="rstat"><span class="k">Showroom / Phone</span><span class="v">'+p.act.showroom+' / '+p.act.phone+'</span></div>')
@@ -639,7 +650,7 @@ if(boardSelect) boardSelect.addEventListener('change',function(){ switchBoard(th
 /* ---------- cycle ---------- */
 var ORDER=['matrix'].concat(PEOPLE.map(function(p){return p.id}));
 var LABELS={matrix:'Overview — All Salespeople'};
-PEOPLE.forEach(function(p){LABELS[p.id]=p.name+' — '+p.leads.length+' clients'});
+PEOPLE.forEach(function(p){LABELS[p.id]=p.name+' — '+(p.total||p.leads.length)+' clients'});
 var DUR=30000, idx=0, paused=false, startT=Date.now(), raf=null;
 var pageEls={}; document.querySelectorAll('.page').forEach(function(el){pageEls[el.dataset.page]=el});
 var thumbsEl=document.getElementById('thumbs');
