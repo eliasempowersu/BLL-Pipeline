@@ -376,14 +376,14 @@ html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
           <option value="2026-12" selected>December 2026 — Live</option>
         </select>
       </label>
-      <span class="date">DAY 8 OF 27 · PULLED DEC 9, 2026</span>
+      <span class="date">DAY 9 OF 27 · PULLED DEC 10, 2026</span>
     </div>
   </header>
 
   <section class="tiles" aria-label="Store summary">
-    <div class="tile"><span class="k">Working clients</span><span class="v">58</span><span class="c">Active — of 69 December leads</span></div>
-    <div class="tile"><span class="k">New — not contacted</span><span class="v v-red">8</span><span class="c">Of 69 December leads</span></div>
-    <div class="tile"><span class="k">Appointments created</span><span class="v v-cyan">11</span><span class="c">Dec 1–9 · team total</span></div>
+    <div class="tile"><span class="k">Working clients</span><span class="v">66</span><span class="c">Active — of 79 December leads</span></div>
+    <div class="tile"><span class="k">New — not contacted</span><span class="v v-red">16</span><span class="c">Of 79 December leads</span></div>
+    <div class="tile"><span class="k">Appointments created</span><span class="v v-cyan">12</span><span class="c">Dec 1–10 · team total</span></div>
     <div class="tile"><span class="k">Sold MTD</span><span class="v v-lime">8 <small>units</small></span><span class="c">$17,013 total gross</span></div>
     <div class="tile"><span class="k">Calls / Texts MTD</span><span class="v">226 <small>/ 496</small></span><span class="c">Purple Cloud · Dec 1–9</span></div>
   </section>
@@ -406,7 +406,7 @@ html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
       <div class="cycle-label upnext">Up next<strong id="nextLabel">—</strong></div>
       <button type="button" class="fsbtn" id="fsBtn" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
     </div>
-    <p class="footstamp">SOURCE: BLL WAR ROOM — SALES PEOPLE TAB · SALES LOG DEC 1–9 · ELEADS DEC 1–9 · PURPLE CLOUD DEC 1–9 · PULLED DEC 9, 2026 · CAR PHOTOS ARE THE DEALERSLINK TITLE PHOTO FOR EACH STOCKED CAR · SOLD-CAR PHOTOS ARE LOCAL ARCHIVED COPIES, KEPT ON THE BOARD THROUGH DEC 31, 2026 · MODEL IMAGE SHOWN ONLY WHERE NO STOCK PHOTO EXISTS</p>
+    <p class="footstamp">SOURCE: BLL WAR ROOM — SALES PEOPLE TAB · SALES LOG DEC 1–10 · ELEADS DEC 1–10 · PURPLE CLOUD DEC 1–9 · PULLED DEC 10, 2026 · CAR PHOTOS ARE THE DEALERSLINK TITLE PHOTO FOR EACH STOCKED CAR · SOLD-CAR PHOTOS ARE LOCAL ARCHIVED COPIES, KEPT ON THE BOARD THROUGH DEC 31, 2026 · MODEL IMAGE SHOWN ONLY WHERE NO STOCK PHOTO EXISTS</p>
   </footer>
 </div>
 <div class="snap-overlay" id="snapOverlay" role="dialog" aria-modal="true" aria-labelledby="snapTitle">
@@ -429,10 +429,10 @@ var STAGES=[
  {id:'inactive',label:'Inactive',color:'#7d8aa0'},
  {id:'sold',label:'Sold',color:'#39da88'}
 ];
-/* Pipeline counts — eLEADS census, Dec 1–9, 2026 (69 December leads):
-   New 8 · Working 29 · Customer Engaged 16 · Negotiation 4 · Manager Review 1 ·
-   Appointment 0 · Inactive 9 · Sold 8. Active pipeline = 58 working clients;
-   the 9 inactive leads are excluded from the client lists below (track/census
+/* Pipeline counts — eLEADS census, Dec 1–10, 2026 (79 December leads):
+   New 16 · Working 29 · Customer Engaged 16 · Negotiation 4 · Manager Review 1 ·
+   Appointment 0 · Inactive 11 · Sold 2. Active pipeline = 66 working clients;
+   the 11 inactive leads are excluded from the client lists below (track/census
    count only), exactly as on the War Room board. Per-person counts below come
    from the same census.
    The Sold stage — track node, overview column and person pages — follows the
@@ -440,7 +440,7 @@ var STAGES=[
    (Arabi 4, Henry 2, Ripley 2), matching the Sold MTD tile. The pipeline's own
    eLEADS sold count is 2 (Wolfe and Lowe, both Henry); their sold-deal cards sit
    in his Sold column. The two rulers stay separate and are not merged. */
-var TRACK_COUNTS={new:8,working:29,engaged:16,negotiation:4,mgrreview:1,appointment:0,inactive:9,sold:8};
+var TRACK_COUNTS={new:16,working:29,engaged:16,negotiation:4,mgrreview:1,appointment:0,inactive:11,sold:8};
 var F_MGR='<span class="flag mgr">Manager Review</span>';
 var F_NA='<span class="flag na">Not Available</span>';
 var F_SAME='<span class="flag same">Same Car ×2</span>';
@@ -449,56 +449,60 @@ function L(n,veh,stock,img,stage,next,flags){return {n:n,veh:veh,stock:stock,img
 function S(n,veh,stock,img,note){return {n:n,veh:veh,stock:stock,img:img,note:note}}
 var PEOPLE=[
 {id:'ripley',name:'David Ripley',short:'Ripley',photo:'assets/ripley.jpg',color:'#31a9f4',
- act:{showroom:4,phone:5,internet:13,appts:1,calls:61,texts:257},
- total:18,pipe:{new:2,working:8,engaged:6,negotiation:1,mgrreview:1,appointment:0,sold:2,inactive:0},
+ act:{showroom:4,phone:5,internet:16,appts:1,calls:61,texts:257},
+ total:21,pipe:{new:5,working:8,engaged:6,negotiation:1,mgrreview:1,appointment:0,sold:2,inactive:0},
  sold:{units:2,total:'$637',front:'$487',back:'$150'},
- note:'Largest book on the board — 18 working clients, 2 already sold in December.',
+ note:'Largest book on the board — 21 working clients, 2 already sold in December.',
  leads:[
-  L('Jennifer Ruiz','2024 BMW X5','','','mgrreview','Manager Review — waiting on a manager ruling. Phone call #1 due Dec 4, overdue — get a ruling today.',F_MGR),
-  L('Rosalind Ebelt','2025 Kia Sportage','LRV2434C','','engaged','Showroom visit Dec 8 — this car is flagged not available on the record. Trade is a 2019 GLE (99,727 mi), appraisal pending. Get with Elias on availability, alternatives and the trade appraisal before any quote.',F_NA),
-  L('John Gauger II','2025 Volvo XC90','LLB4310A','LLB4310A.jpg','new','The record\u2019s Dec 8 note says sold and delivered on this used XC90, but the sales log books a new 2027 XC90 LLV4402 and the lead still shows New. Verify with Elias which car delivered and close the lead out.',F_SOLD),
-  L('Karen Fitch','2027 Volvo EX60','','','engaged','Dunmore, WV — customer asked for a dealer quote on a custom build. Get with Elias on build availability and quote numbers ASAP, then send the quote with the build timeline. Email #4 due Dec 9.'),
-  L('Jackie McAllister','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','working','CarGurus, Hinton, WV — flagged not available, but Sales AI told her it was available. Verify actual availability with Elias before any further availability message; line up similar options. No advisor contact yet.',F_NA+F_SAME),
-  L('Alexander Kerr','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','engaged','Carfax — email #4 due Dec 9. This car is flagged not available — pivot to similar Yukon XL options.',F_NA+F_SAME),
-  L('Britt Cleveland','2027 Volvo XC90','','car-xc90.jpg','engaged','Volvo quote request — email #2 due Dec 9.'),
-  L('Antony Gallego','2023 Mercedes-Benz GLS','','car-gls.jpg','working','Carfax — call #1 due Dec 7, overdue.'),
-  L('Aaron McMillin','2026 Toyota Tacoma','','car-tacoma.jpg','working','CarGurus — email #2 due Dec 9.'),
-  L('Margaret R. Minton','No vehicle pinned','','','working','Autotrader text lead — email #1 due Dec 4, overdue.'),
-  L('Christopher Reynolds','2026 BMW 330','LLB4269','LLB4269.jpg','engaged','Showroom — engaged, immediate email due Dec 2.'),
-  L('Karito Rodriguez','2027 Mercedes-Benz CLA','LLM4334','','working','CarGurus — email #2 due Dec 3.'),
-  L('Bob Smith','2027 BMW X1','','car-x1.jpg','engaged','JD Power — call #2 due Dec 6. He replied STOP to texts — email and phone only.'),
-  L('Charles White','No vehicle pinned','','','working','Showroom lead — immediate email due Dec 5.'),
-  L('Michael Williams','2024 BMW X1','','car-x1.jpg','working','CarGurus — call #1 due Dec 7.'),
-  L('Name Unknown (218) 249-1665','No vehicle pinned','','','new','CarGurus phone lead Dec 6 — first contact still open.'),
-  L('Emma Hudson','2023 Volvo XC40','LRP3758','','negotiation','Negotiation — showroom, customer is asking for numbers. Email due Dec 1.'),
-  L('Alelopehu Young','2026 BMW X5','','car-x5.jpg','working','Carfax — call #1 due Dec 2 (long-term).')
+  L('Jennifer Ruiz','2024 BMW X5','','','mgrreview','2024 X5 (Carfax) — MANAGER REVIEW. Waiting on a manager ruling — phone call #1 due Dec 4, overdue. Get a ruling today.',F_MGR),
+  L('Rosalind Ebelt','2025 Kia Sportage','LRV2434C','','engaged','Showroom visit Dec 8, Lynchburg VA: 2025 Kia Sportage LRV2434C is FLAGGED NOT AVAILABLE on the record. Trade is a 2019 GLE (99,727 mi), appraisal pending. Get with Elias on availability and alternative options before any quote, and on the trade appraisal.',F_NA),
+  L('John Gauger II','2025 Volvo XC90','LLB4310A','LLB4310A.jpg','new','The record’s Dec 8 note says SOLD DELIVERED, but the car in the notes is a used 2025 XC90 LLB4310A while the sales log books a new 2027 XC90 LLV4402, and the lead still shows New. Verify with Elias which car delivered and close the lead out.',F_SOLD),
+  L('Karen Fitch','2027 Volvo EX60','','','engaged','Volvo, Dunmore WV: 2027 EX60 custom build — customer asked for a dealer quote on a build. Get with Elias on build availability and quote numbers ASAP, then send the quote with the build timeline. Email #4 due Dec 9.'),
+  L('Jackie McAllister','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','working','CarGurus, Hinton WV: 2022 Yukon XL LLB4353A FLAGGED NOT AVAILABLE, but Sales AI told her it was available — verify actual availability with Elias before any further availability message; do not quote availability until confirmed; line up similar options. No advisor contact yet.',F_NA+F_SAME),
+  L('Alexander Kerr','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','engaged','Carfax, 2022 Yukon XL LLB4353A (not available): email #4 due Dec 9 — pivot to similar Yukon XL options.',F_NA+F_SAME),
+  L('Britt Cleveland','2027 Volvo XC90','','car-xc90.jpg','engaged','Volvo quote request, 2027 XC90: email #2 due Dec 9.'),
+  L('Antony Gallego','2023 Mercedes-Benz GLS','','car-gls.jpg','working','Carfax, 2023 Mercedes-Benz GLS 450: call #1 due Dec 7, overdue.'),
+  L('Aaron McMillin','2026 Toyota Tacoma','','car-tacoma.jpg','working','CarGurus, 2026 Toyota Tacoma: email #2 due Dec 9.'),
+  L('Margaret R. Minton','No vehicle pinned','','','working','Autotrader text lead: email #1 due Dec 4, overdue.'),
+  L('Bootakun Taylor','2026 BMW X5','LLL6452','LLL6452.jpg','new','Carfax lead, Carteret NJ 07008 (200+ mi out): verify ZIP/location first. Used 2026 X5, LLL6452, no trade, email only - no phone on file. Asked if we can help on price; Sales AI replied on price with no availability confirmed and advisor emails already went out. Next: get with Elias before answering on price, follow up by email, ask for a good phone number, video walkaround, check replacement and financing options.'),
+  L('Richard Bighinatti','2027 BMW X2','','car-x2.jpg','new','SmartLeads, Midlothian VA: new 2027 X2, no stock number. Asked for more info on the X2; cell is do not text. Sales AI sent an info email; advisor left two voicemails Dec 9. Next: call again live, email X2 options and similar inventory, get with Elias on numbers before quoting price or availability.'),
+  L('Carolyn Van Rheen','2026 BMW 530','LLB4190','LLB4190.jpg','new','CarGurus, record says Ashburn VA but she told us live she is in Texas and asked about delivery to Texas. New 2026 530, LLB4190; asked availability, odometer, and whether delivery to Texas is in the price; may pay cash/wire; still comparing. Availability already sent and advisor spoke with her Dec 9; follow-up due Dec 10 at 4 PM. Next: send confirmed mileage, get with Elias on a transport quote and delivery numbers, follow up Dec 10 as scheduled.'),
+  L('Christopher Reynolds','2026 BMW 330','LLB4269','LLB4269.jpg','engaged','Showroom, 2026 BMW 330: engaged — immediate email due Dec 2.'),
+  L('Karito Rodriguez','2027 Mercedes-Benz CLA 220','LLM4334','','working','CarGurus, 2027 Mercedes-Benz CLA220: email #2 due Dec 3.'),
+  L('Bob Smith','2027 BMW X1','','car-x1.jpg','engaged','JD Power, 2027 BMW X1: call #2 due Dec 6. He replied STOP to texts — email and phone only.'),
+  L('Charles White','No vehicle pinned','','','working','Showroom lead, no vehicle pinned: immediate email due Dec 5.'),
+  L('Michael Williams','2024 BMW X1','','car-x1.jpg','working','CarGurus, 2024 BMW X1: call #1 due Dec 7.'),
+  L('Name Unknown (218)249-1665','No vehicle pinned','','','new','CarGurus phone lead Dec 6, no vehicle pinned: first contact still open.'),
+  L('Emma Hudson','2023 Volvo XC40','LRP3758','','negotiation','NEGOTIATION, showroom, 2023 Volvo XC40: email due Dec 1 — numbers conversation open.'),
+  L('Alelopehu Young','2026 BMW X5','','car-x5.jpg','working','Carfax, 2026 BMW X5: call #1 due Dec 2 (long-term).')
  ],
  soldDeals:[
   S('Hardesty','2027 BMW 330','LLB4401','LLB4401.jpg','Sold Dec 2 · $520 total'),
   S('Morcom','2026 Volvo XC90','LRV2376','car-xc90.jpg','Sold Dec 5 · $117 total')
  ]},
 {id:'arabi',name:'Pirooz Arabi',short:'Arabi',photo:'assets/arabi.jpg',color:'#ff7626',
- act:{showroom:3,phone:3,internet:8,appts:4,calls:41,texts:90},
- total:16,pipe:{new:1,working:9,engaged:3,negotiation:3,mgrreview:0,appointment:0,sold:4,inactive:0},
+ act:{showroom:3,phone:4,internet:9,appts:4,calls:41,texts:90},
+ total:17,pipe:{new:2,working:9,engaged:3,negotiation:3,mgrreview:0,appointment:0,sold:4,inactive:0},
  sold:{units:4,total:'$3,641',front:'$2,069',back:'$1,572'},
- note:'16 working clients, 4 sold — the Gauger XC90 (deal 114471) closed Dec 8 at $76,495, gross +$2,895, and the Husted X3 (deal 114470) closed Dec 8 at $52,995, gross -$716.',
+ note:'17 working clients, 4 sold — the Gauger XC90 (deal 114471) closed Dec 8 at $76,495, gross +$2,895, and the Husted X3 (deal 114470) closed Dec 8 at $52,995, gross -$716.',
  leads:[
-  L('Ahmed Alabood','2026 BMW XM','LLB4039','LLB4039.jpg','engaged','The sales log books his Dec 7 purchase of this XM, but this lead still shows Customer Engaged (not Sold) and an availability email went out Dec 8. Get with Elias to confirm the deal status and close or correct the lead.',F_SOLD),
-  L('Avery Bost','Trade — 2014 Audi A4','','','working','Carfax trade lead, Crozet, VA — trade is a \u201914 Audi A4, Carfax shows $1,650. Carfax trade-in email sending today (Dec 9); follow up again this afternoon.'),
-  L('Charles Young','2025 Mercedes-Benz GLA','','car-gla.jpg','negotiation','Negotiation — 2025 GLA: call #1 due Dec 3, numbers conversation open.'),
-  L('Ken Tucci','No vehicle pinned','','','negotiation','Negotiation — showroom: email due Dec 2. His phone also appears on an unknown-name CarGurus record under Henry — likely duplicate.'),
-  L('Robert Shenigo','No vehicle pinned','','','negotiation','Negotiation — showroom: email due Dec 2.'),
-  L('Kayla Robinson','2020 Acura MDX','LLV4218B','LLV4218B.jpg','working','Carfax — same car as Kealiher. Email #1 due Dec 7.',F_SAME),
-  L('Sc Kealiher','2020 Acura MDX','LLV4218B','LLV4218B.jpg','working','Autotrader chat — same car as Kayla Robinson. Email #4 due Dec 8.',F_SAME),
-  L('Margaret Stinnett','No vehicle pinned','','','engaged','Carfax trade-in lead — trade-in email sent Dec 2 ($3,150–$4,840 range). Phone follow-up due Dec 8.'),
-  L('Preston White','2027 BMW M2','','car-m2.jpg','working','JD Power — email #2 due Dec 8.'),
-  L('Wayne Calhoun','2026 Mercedes-Benz GLE','LLM4394','LLM4394.jpg','working','Service lead — this GLE is flagged not available. Immediate email due Dec 7 — pivot to available GLE options.',F_NA),
-  L('Jonathan Hemler','2026 Volvo XC60','LLV4336','LLV4336.jpg','engaged','Wants a plug-in hybrid XC60 in Denim Blue; the lead car is a B5, not a plug-in hybrid — send PHEV options. Email #2 due Dec 4.'),
-  L('Felix Purvis','2027 BMW iX3','','car-ix3.jpg','working','Autotrader — email #2 due Dec 6.'),
-  L('Haley Rivera','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','working','Autotrader — flagged not available: email #2 due Dec 3, pivot to similar options.',F_NA+F_SAME),
-  L('Paul Kallam','2026 Mercedes-Benz C-Class','','car-cclass.jpg','new','New — Carfax: first phone call still open.'),
-  L('Hampton Univers','No vehicle pinned','','','working','CarGurus — immediate email due Dec 7. Looks like an automated/wrong-number lead — verify, likely close-out.'),
-  L('Name Unknown (804) 205-3271','No vehicle pinned','','','working','CarGurus phone lead Dec 7 — immediate email due Dec 7.')
+  L('Ahmed Alabood','2026 BMW XM','LLB4039','LLB4039.jpg','engaged','The sales log books his Dec 7 purchase of the 2026 BMW XM LLB4039, but this lead still shows Customer Engaged (not Sold) and an availability email went out Dec 8. Get with Elias to confirm the deal status and close or correct the lead. Still Customer Engaged on the Dec 10 pull; manager email #3 due Dec 10.',F_SOLD),
+  L('Avery Bost','Trade — 2014 Audi A4','','','working','Carfax trade lead, Crozet VA: trade is a ’14 Audi A4, Carfax shows $1,650 — Carfax trade-in email sending today (Dec 9); follow up again this afternoon.'),
+  L('Charles Young','2025 Mercedes-Benz GLA 250','','car-gla.jpg','negotiation','NEGOTIATION, 2025 Mercedes-Benz GLA250: call #1 due Dec 3 — numbers conversation open.'),
+  L('Ken Tucci','No vehicle pinned','','','negotiation','NEGOTIATION, showroom: email due Dec 2. His phone also appears on an unknown-name CarGurus record under Henry — likely duplicate.'),
+  L('Robert Shenigo','No vehicle pinned','','','negotiation','NEGOTIATION, showroom: email due Dec 2.'),
+  L('David Van Dokkum','Volvo XC90 T8','','car-xc90.jpg','new','Volvo lease lead, Chapel Hill NC (record ZIP 27601 - verify). Wants a NEW XC90 T8 plug-in hybrid, demo or loaner, any trim/color: 36 months, 12k mi/yr, $0 due at signing; says he qualifies for Volvo Loyalty, Costco Executive and A-Plan Elite; shopping quotes from several dealers and asked for our best quote by email on the unit we most want to move. Sales AI sent B5/B6 alternatives with no T8 quote. Next: get with Elias on numbers for the best T8 unit to move, email the full lease quote with loyalty/Costco/A-Plan applied, follow up same day.'),
+  L('Kayla Robinson','2020 Acura MDX','LLV4218B','LLV4218B.jpg','working','Carfax, 2020 Acura MDX LLV4218B — same car as Kealiher: email #1 due Dec 7.',F_SAME),
+  L('Sc Kealiher','2020 Acura MDX','LLV4218B','LLV4218B.jpg','working','Autotrader chat, 2020 Acura MDX LLV4218B — same car as Kayla Robinson: email #4 due Dec 8.',F_SAME),
+  L('Margaret Stinnett','No vehicle pinned','','','engaged','Carfax trade-in lead; trade-in email sent Dec 2 ($3,150-$4,840 range): phone follow-up due Dec 8.'),
+  L('Preston White','2027 BMW M2','','car-m2.jpg','working','JD Power, 2027 BMW M2: email #2 due Dec 8.'),
+  L('Wayne Calhoun','2026 Mercedes-Benz GLE','LLM4394','LLM4394.jpg','working','Service lead, 2026 Mercedes-Benz GLE LLM4394 flagged not available: immediate email due Dec 7 — pivot to available GLE options.',F_NA),
+  L('Jonathan Hemler','2026 Volvo XC60','LLV4336','LLV4336.jpg','engaged','Volvo, wants a PLUG-IN HYBRID XC60 in Denim Blue; the lead car is a B5, not a plug-in hybrid: send PHEV options. Email #2 due Dec 4.'),
+  L('Felix Purvis','2027 BMW iX3','','car-ix3.jpg','working','Autotrader, 2027 BMW iX3: email #2 due Dec 6.'),
+  L('Haley Rivera','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','working','Autotrader, 2022 Yukon XL LLB4353A flagged not available: email #2 due Dec 3 — pivot to similar options.',F_NA),
+  L('Paul Kallam','2026 Mercedes-Benz C-Class','LRM3470','car-cclass.jpg','new','NEW, Carfax, 2026 Mercedes-Benz C-Class LRM3470: he told the store Dec 5 ’we’ve purchased one today’ - appears to have bought elsewhere, yet the lead still shows New/Active. Call #3 due Dec 4, overdue. Verify and close out if confirmed.'),
+  L('Hampton Univers','No vehicle pinned','','','working','CarGurus, no vehicle pinned: immediate email due Dec 7; looks like an automated/wrong-number lead — verify, likely close-out.'),
+  L('Name Unknown (804)205-3271','No vehicle pinned','','','working','CarGurus phone lead Dec 7: immediate email due Dec 7.')
  ],
  soldDeals:[
   S('Paluvai','2023 BMW X3','LLB4345A','LLB4345A.jpg','Sold Dec 5 · $1,462 total'),
@@ -507,44 +511,48 @@ var PEOPLE=[
   S('Gauger','2027 Volvo XC90','LLV4402','car-xc90.jpg','Sold Dec 8 · Deal 114471 · $76,495 · +$2,895 total')
  ]},
 {id:'henry',name:'Justin Henry',short:'Henry',photo:'assets/henry.jpg',color:'#39da88',
- act:{showroom:2,phone:5,internet:12,appts:0,calls:61,texts:26},
- total:14,pipe:{new:3,working:7,engaged:4,negotiation:0,mgrreview:0,appointment:0,sold:2,inactive:0},
+ act:{showroom:2,phone:6,internet:13,appts:0,calls:61,texts:26},
+ total:16,pipe:{new:5,working:7,engaged:4,negotiation:0,mgrreview:0,appointment:0,sold:2,inactive:0},
  sold:{units:2,total:'$12,735',front:'$9,619',back:'$3,115'},
  note:'Top gross on the board — 2 sold for $12,735, led by the Lowe X5 at $10,312.',
  leads:[
-  L('Dennis Chase','No vehicle pinned','','','new','Vendor solicitation (hole-in-one insurance), not a car buyer — no sales follow-up. Forward to manager and close as non-sales if agreed. Lead still shows Active/New in eLEADS.'),
-  L('Mohammad Tahir','2027 Mercedes-Benz E-Class','LLM4361','LLM4361.jpg','engaged','CarGurus, Harrisburg, NC (~230 mi) — verify ZIP/location first. Sales AI already sent an availability response and a quote is in progress — get with Elias before answering on price, finish and send the quote, follow up with a video walkaround.',F_SAME),
-  L('Brock Porter','2026 BMW X5','SM36597A','car-x5.jpg','working','Dealer website ePricer — Sales AI confirmed available at $83,950 (1,935 mi). Get with Elias before answering on price; follow up with a video walkaround, appointment options and a financing check. No advisor contact yet.'),
-  L('Cayden Logan','2027 BMW M3','','','engaged','JD Power, Culpeper, VA — no stock number yet. Follow up by phone Dec 9 at 11 AM as scheduled; get with Elias on M3 availability and numbers.'),
-  L('Tahir Mahboob','2027 Mercedes-Benz E-Class','LLM4361','LLM4361.jpg','working','CarGurus — likely the same shopper as Mohammad Tahir; check for a duplicate record before working both. Email #1 due Dec 8.',F_SAME),
-  L('Abhishek Yelleni','2023 BMW X3','LLB4345A','LLB4345A.jpg','working','Autotrader — this car sold Dec 5 to Paluvai: do not confirm availability, offer similar X3 options. Email #1 due Dec 5.',F_NA),
-  L('Gregory Busey','No vehicle pinned','','','working','Carfax trade-in lead — trade-in email sent Dec 4 ($11,610 specific value). Phone follow-up due Dec 4.'),
-  L('David Hoskins','2023 BMW X3','','car-x3.jpg','working','CarGurus — email #1 due Dec 6.'),
-  L('Annette Scott','2027 Volvo XC90','','car-xc90.jpg','working','Volvo quote request — email #1 due Dec 7.'),
-  L('Name Unknown (757) 251-0755','No vehicle pinned','','','new','CarGurus phone lead Dec 6 — first contact still open.'),
-  L('Name Unknown (201) 755-4716','No vehicle pinned','','','new','CarGurus phone lead Dec 4 — this number is also Ken Tucci\u2019s phone (Arabi\u2019s record), likely a duplicate; verify before working.'),
-  L('Hassan Ramay','2026 BMW X3','','car-x3.jpg','working','Dealer.com — email #1 due Dec 2 (long-term).'),
-  L('Martin Seay','2026 BMW X3','','car-x3.jpg','engaged','Showroom — call #1 due Dec 4.'),
-  L('Alicia Wilbun','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','engaged','CarGurus — flagged not available: email #1 due Dec 7, pivot to similar options.',F_NA+F_SAME)
+  L('Dennis Chase','No vehicle pinned','','','new','VENDOR solicitation (hole-in-one insurance), not a car buyer. No sales follow-up — forward to manager and close as non-sales if agreed. Lead still shows Active/New in eLEADS.'),
+  L('Mohammad Tahir','2027 Mercedes-Benz E-Class','LLM4361','LLM4361.jpg','engaged','CarGurus, Harrisburg NC 28075 (~230 mi): verify ZIP/location first. 2027 E-Class LLM4361; Sales AI already sent availability response and a quote is in progress — get with Elias before answering on price, finish and send the quote, follow up with video walkaround.',F_SAME),
+  L('Brock Porter','2026 BMW X5','SM36597A','car-x5.jpg','working','Dealer website ePricer, used 2026 X5 SM36597A: Sales AI confirmed available at $83,950 (1,935 mi). Get with Elias before answering on price; follow up with video walkaround, appointment options and financing check. No advisor contact yet.'),
+  L('Cayden Logan','2027 BMW M3','','','engaged','JD Power, Culpeper VA: new 2027 M3, no stock number yet. Follow up by phone Dec 9 at 11 AM as scheduled; get with Elias on M3 availability and numbers.'),
+  L('Tahir Mahboob','2027 Mercedes-Benz E-Class','LLM4361','LLM4361.jpg','working','CarGurus, 2027 E-Class: likely the same shopper as Mohammad Tahir — check for a duplicate record before working both. Email #1 due Dec 8.',F_SAME),
+  L('Abhishek Yelleni','2023 BMW X3','LLB4345A','LLB4345A.jpg','working','Autotrader, 2023 X3 LLB4345A: that car SOLD Dec 5 to Paluvai — do not confirm availability; offer similar X3 options. Email #1 due Dec 5.',F_NA),
+  L('Wendy Love','2027 BMW X2','','car-x2.jpg','new','SmartLeads, no location on file - confirm city/ZIP on first contact. New 2027 X2, no stock number, no trade; asked for more info on the X2; cell is do not text. Sales AI sent an info email. Next: call, confirm location and which X2 she wants, email details and similar options, get with Elias on numbers before quoting price or availability.'),
+  L('Name Unknown (757)568-5675','No vehicle pinned','','','new','Phone lead Dec 9, no email and no vehicle of interest on file; record shows financing interest with a 2-week timeframe to buy. Next: call back, find out what vehicle he is looking for, confirm location, get with Elias on numbers once a vehicle is picked.'),
+  L('Gregory Busey','No vehicle pinned','','','working','Carfax trade-in lead; trade-in email sent Dec 4 ($11,610 specific value). Phone call follow-up due Dec 4.'),
+  L('David Hoskins','2023 BMW X3','','car-x3.jpg','working','CarGurus, 2023 X3: email #1 due Dec 6.'),
+  L('Annette Scott','2027 Volvo XC90','','car-xc90.jpg','working','Volvo quote request, 2027 XC90: email #1 due Dec 7.'),
+  L('Name Unknown (757)251-0755','No vehicle pinned','','','new','CarGurus phone lead Dec 6, no vehicle pinned: first contact still open.'),
+  L('Name Unknown (201)755-4716','No vehicle pinned','','','new','CarGurus phone lead Dec 4: this number is also Ken Tucci’s phone (Arabi’s record) — likely a duplicate record; verify before working.'),
+  L('Hassan Ramay','2026 BMW X3','','car-x3.jpg','working','Dealer.com, 2026 X3: email #1 due Dec 2 (long-term).'),
+  L('Martin Seay','2026 BMW X3','','car-x3.jpg','engaged','Showroom, 2026 X3: call #1 due Dec 4.'),
+  L('Alicia Wilbun','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','engaged','CarGurus, 2022 Yukon XL LLB4353A flagged not available: email #1 due Dec 7; pivot to similar options.',F_NA)
  ],
  soldDeals:[
   S('Mary Lowe','2027 BMW X5','LLB4372','LLB4372.jpg','Sold Dec 5 · $10,312 total'),
   S('Wolfe','2022 Infiniti QX60','LRL3788A','car-qx60.jpg','Sold Dec 7 · $2,422 total')
  ]},
 {id:'contreras',name:'Isaiah Contreras',short:'Contreras',photo:'assets/contreras.jpg',color:'#2da8ee',
- act:{showroom:0,phone:2,internet:4,appts:5,calls:27,texts:77},
- total:8,pipe:{new:1,working:5,engaged:2,negotiation:0,mgrreview:0,appointment:0,sold:0,inactive:0},
+ act:{showroom:0,phone:3,internet:6,appts:5,calls:27,texts:77},
+ total:10,pipe:{new:3,working:5,engaged:2,negotiation:0,mgrreview:0,appointment:0,sold:0,inactive:0},
  sold:null,
- note:'8 working clients — Villacorta\u2019s X3 was confirmed available at $48,750 by Sales AI; Hofford needs a corrected price answer by phone or email.',
+ note:'10 working clients — Villacorta\u2019s X3 was confirmed available at $48,750 by Sales AI; Hofford needs a corrected price answer by phone or email.',
  leads:[
-  L('Loretta Villacorta','2026 BMW X3','LLL6442','LLL6442.jpg','working','Carfax, Richmond, VA — Sales AI confirmed available at $48,750. Get with Elias before answering on price; follow up with a video walkaround, financing check and appointment times. No advisor contact yet.'),
-  L('Abbi Altice','Trade — 2013 Jeep Wrangler','','','working','Carfax trade lead — trade-in email sent Dec 5 ($6,320–$10,620 range). Phone follow-up due Dec 5.'),
-  L('Amadu Sannoh','2026 Genesis GV80','','','working','CarGurus, Reading, PA (200+ mi out) — verify location first. Email #2 due Dec 9.'),
-  L('Alexis Crespo','2025 Mercedes-Benz C-Class','','car-cclass.jpg','working','CarGurus — email #2 due Dec 6.'),
-  L('Logan Clark','No vehicle pinned','','','working','Carfax trade-in lead — phone call due Dec 2.'),
-  L('Sultana Kareem','No vehicle pinned','','','engaged','Carfax trade-in lead — trade-in email sent Dec 8 ($2,400 specific value). Phone follow-up due Dec 4.'),
-  L('Debi Hofford','2025 Volvo XC90','','car-xc90.jpg','engaged','Autotrader — she replied STOP: no more texts, email/phone only. The AI quoted $42,995 against a $43,794 list price — needs a corrected answer by phone or email.'),
-  L('Name Unknown (804) 587-0214','No vehicle pinned','','','new','CarGurus phone lead Dec 7 — first contact still open.')
+  L('Loretta Villacorta','2026 BMW X3','LLL6442','LLL6442.jpg','working','Carfax, Richmond VA: used 2026 X3 LLL6442 — Sales AI confirmed available at $48,750. Get with Elias before answering on price; follow up with video walkaround, financing check and appointment times. No advisor contact yet.'),
+  L('Abbi Altice','Trade — 2013 Jeep Wrangler','','','working','Carfax trade lead: ’13 Wrangler, trade-in email sent Dec 5 ($6,320-$10,620 range). Phone follow-up due Dec 5.'),
+  L('Jeffrey Fulgham','2024 BMW X5','LLB4372A','LLB4372A.jpg','new','CarGurus, Hampton VA: used 2024 X5, LLB4372A; asked if the X5 is still available - Sales AI already confirmed availability by email; cell is do not text. Next: call and try to reach him live, confirm availability with Elias before repeating it, follow up with video walkaround and pictures, check financing options.'),
+  L('Tyrell Brown','2026 BMW X2','','car-x2.jpg','new','SmartLeads, Henrico VA: new 2026 X2, no stock number, no trade; cell is do not text. Sales AI sent an info email. Next: call and confirm which X2 he wants, email details and similar options, get with Elias on numbers before quoting price or availability.'),
+  L('Amadu Sannoh','2026 Genesis GV80','','','working','CarGurus, Reading PA (200+ mi out): verify location first. 2026 Genesis GV80 — email #2 due Dec 9.'),
+  L('Alexis Crespo','2025 Mercedes-Benz C-Class','','car-cclass.jpg','working','CarGurus, 2025 Mercedes-Benz C-Class: email #2 due Dec 6.'),
+  L('Logan Clark','No vehicle pinned','','','working','Carfax trade-in lead: phone call due Dec 2.'),
+  L('Sultana Kareem','No vehicle pinned','','','engaged','Carfax trade-in lead; trade-in email sent Dec 8 ($2,400 specific value): phone follow-up due Dec 4.'),
+  L('Debi Hofford','2025 Volvo XC90','','car-xc90.jpg','engaged','Autotrader, 2025 Volvo XC90: she replied STOP — no more texts, email/phone only. The AI quoted $42,995 against a $43,794 list price — needs a corrected answer by phone or email.'),
+  L('Name Unknown (804)587-0214','No vehicle pinned','','','new','CarGurus phone lead Dec 7, no vehicle pinned: first contact still open.')
  ],
  soldDeals:[]},
 {id:'elias',name:'Elias David',short:'Elias',photo:'assets/elias.jpg',color:'#f5b83d',
@@ -553,16 +561,16 @@ var PEOPLE=[
  sold:null,
  note:'1 working client.',
  leads:[
-  L('Todd Holtzman','2027 BMW X7','','car-x7.jpg','engaged','Showroom — immediate email due Dec 2.')
+  L('Todd Holtzman','2027 BMW X7','','car-x7.jpg','engaged','Showroom, 2027 BMW X7: immediate email due Dec 2.')
  ],
  soldDeals:[]},
 {id:'brown',name:'Ashton Brown',short:'Brown',photo:'',initials:'AB',color:'#b78bfa',
- act:{showroom:0,phone:0,internet:0,appts:1,calls:20,texts:13},
+ act:{showroom:0,phone:0,internet:0,appts:2,calls:20,texts:13},
  total:1,pipe:{new:1,working:0,engaged:0,negotiation:0,mgrreview:0,appointment:0,sold:0,inactive:0},
  sold:null,
- note:'1 working client — a new BMW FS loan lead from Dec 9.',
+ note:'1 working client — Yodis, a BMW campaign lead out of Bedford, VA; phone follow-up due Dec 10.',
  leads:[
-  L('William Yodis','2025 BMW X5','','car-x5.jpg','new','New Dec 9 (6:12 AM) — BMW FS loan lead, Bedford, VA. Trading a 2025 BMW X5 PHEV. First phone call due Dec 10 — make first contact today.')
+  L('William Yodis','2025 BMW X5','','car-x5.jpg','new','BMW campaign lead, Bedford VA 24523: new 2025 X5, no stock number; trade listed as a 2025 X5 (record fields differ on trim - confirm trade details). BMW intel: current X5 owner, dealer loyal, lease exp 12/11/2029, retail equity $19,298. Cell is do not text. Phone follow-up due Dec 10 - call, confirm what he wants on the X5 and the trade, get with Elias on numbers before quoting anything.')
  ],
  soldDeals:[]}
 ];
@@ -584,7 +592,7 @@ function imgTag(lead,alt){
   return '<span class="noimg">NO VEHICLE<br>PINNED</span>';
 }
 function mcell(p,stage){
-  /* Matrix counts are the per-person totals from the Dec 9 eLEADS census
+  /* Matrix counts are the per-person totals from the Dec 10 eLEADS census
      (p.pipe). The Sold column follows the December sales log per person (Arabi 4,
      Henry 2, Ripley 2) and sums to 8, matching the Sold MTD tile and each
      person's page. */
@@ -607,7 +615,7 @@ PEOPLE.forEach(function(p){
   STAGES.forEach(function(s){ html+=mcell(p,s); });
   html+='</div>';
 });
-html+='</div><div class="collide"><h3>⚠ Same-Car Collisions</h3><p><strong>LLB4353A</strong> Yukon XL — Kerr + McAllister + Rivera + Wilbun &nbsp;·&nbsp; <strong>LLV4218B</strong> MDX — Kealiher + Robinson &nbsp;·&nbsp; <strong>LLM4361</strong> E-Class — Mahboob + Tahir</p></div></section>';
+html+='</div><div class="collide"><h3>⚠ Same-Car Collisions</h3><p><strong>LLB4353A</strong> Yukon XL — Kerr + McAllister &nbsp;·&nbsp; <strong>LLV4218B</strong> MDX — Kealiher + Robinson &nbsp;·&nbsp; <strong>LLM4361</strong> E-Class — Mahboob + Tahir &nbsp;·&nbsp; <strong>BMW X2</strong> (no stock pinned) — Bighinatti + Tyrell Brown + Love</p></div></section>';
 /* person pages */
 PEOPLE.forEach(function(p){
   html+='<section class="page" data-page="'+p.id+'" aria-label="'+p.name+' pipeline"><div class="person-page"><aside class="rail"><div class="rail-photo">'+personPhoto(p,'rail')+'</div><h2 style="color:'+p.color+'">'+p.name+'</h2><div class="role">Salesperson — Working Clients</div><div class="rail-stats">'
@@ -621,7 +629,7 @@ PEOPLE.forEach(function(p){
     +'</div><p class="note">'+p.note+'</p></aside><div class="stage-cols">';
   STAGES.forEach(function(s){
     var list= s.id==='sold' ? p.soldDeals : byStage(p,s.id);
-    /* Detail-panel stage counts read from the same Dec 9 census totals (p.pipe)
+    /* Detail-panel stage counts read from the same Dec 10 census totals (p.pipe)
        as the overview rows, so the two views never disagree. */
     var dct=(p.pipe&&typeof p.pipe[s.id]==='number') ? p.pipe[s.id] : list.length;
     html+='<div class="scol"><div class="scol-head"><span class="nm" style="color:'+s.color+'">'+s.label+'</span><span class="ct">'+dct+'</span></div><div class="scol-body'+(list.length>=7?' compact':'')+'">';
