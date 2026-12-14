@@ -97,6 +97,9 @@ button{font:inherit;color:inherit}
 .cell.hot{border-color:#6b3a1f;background:#221610}
 .cell.count{align-items:center;justify-content:center;padding:6px}
 .cell.count .count-num{font-size:clamp(32px,3.4vw,54px);font-weight:700;line-height:1;letter-spacing:-.02em}
+/* Stage name inside each matrix count cell — hidden everywhere except the
+   phone layout below, where the matrix header row is not shown. */
+.cell-stage-label{display:none}
 .cell.count.zero .count-num{color:#3d4a5f;font-size:clamp(20px,2vw,30px);font-weight:600}
 .mcard{display:flex;gap:8px;min-height:0;flex:1;overflow:hidden}
 .mcard img{width:42%;height:46px;object-fit:cover;border-radius:8px;flex:0 0 auto}
@@ -313,6 +316,99 @@ html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
   .cyclebar{flex-wrap:wrap}
   .thumb span{display:none}
   .thumb{padding:4px}
+}
+/* ---------- phone portrait (<=700px) ----------
+   Phone-only layout: compact labeled chips instead of the TV grid squeezed
+   down. Everything here lives inside this one query, so desktop and the TV
+   target (960px wide, hatch_target=tv) render exactly as before.
+   - Summary tiles shrink and the calls/texts tile gets a full row.
+   - The pipeline strip becomes a 4x2 chip grid (the line, car and dots
+     cannot fit eight-across at phone width without the labels colliding).
+   - Overview: each salesperson is one card — name on top, then eight small
+     stage chips that carry their own stage label (the header row is hidden
+     at this width, which is why the counts used to float label-less in
+     giant boxes). Zero stages stay visible but dimmed and short.
+   - Person pages: the portrait becomes a small round photo instead of a
+     full-width 3:4 blow-up, stages with no clients are hidden outright
+     (a zero-client salesperson no longer stacks eight blank sections),
+     and lead cards wrap their text instead of truncating it.
+   - The cycle bar sticks to the bottom so page-switching is always in
+     reach while scrolling; the long source stamp is dropped. */
+@media (max-width:700px){
+  .app{padding:10px 10px calc(max(env(safe-area-inset-bottom,0px),10px));gap:8px}
+  .topbar{height:70px;border-radius:10px}
+  .brand-logo{left:8px;padding:5px 9px;border-radius:8px}
+  .brand-logo img{height:18px}
+  .top-right{right:8px;padding:5px 7px;gap:2px}
+  .top-right .date{font-size:8.5px}
+  .board-picker{min-width:128px}
+  .board-select{font-size:11px;padding:6px 22px 6px 8px}
+  .tiles{gap:6px}
+  .tile{padding:8px 10px 9px;border-radius:10px}
+  .tile .k{font-size:8px}
+  .tile .v{font-size:23px}
+  .tile .c{font-size:10px;white-space:normal;line-height:1.3}
+  .tile:last-child{grid-column:1/-1}
+  .track{padding:8px 10px 10px;border-radius:10px}
+  .track-line{display:none}
+  .track-nodes{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:0}
+  .tnode{display:flex;flex-direction:column;justify-content:center;background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:6px 2px 7px}
+  .tnode .dot{display:none}
+  .tnode .nm{font-size:8px;letter-spacing:.05em;line-height:1.3}
+  .tnode .ct{font-size:17px;margin-top:1px}
+  .matrix{display:flex;flex-direction:column;gap:10px}
+  .mrow{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+  .person-cell{grid-column:1/-1;background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:0 2px 7px}
+  .person-cell img,.person-cell .avatar-init{width:38px;height:38px}
+  .person-cell .avatar-init{font-size:15px}
+  .person-cell .pn{font-size:16px}
+  .person-cell .pm{font-size:9px}
+  .cell{min-height:0;border-radius:8px}
+  .cell.count{padding:6px 2px 7px}
+  .cell-stage-label{display:block;font:600 7.5px/1.25 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .cell.count .count-num{font-size:21px;line-height:1.15}
+  .cell.count.zero{opacity:.5}
+  .cell.count.zero .count-num{font-size:15px}
+  .collide{flex-direction:column;align-items:stretch;gap:4px;padding:9px 11px}
+  .collide p{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:11.5px}
+  .person-page{gap:10px}
+  .rail{padding:12px;border-radius:12px}
+  .rail-photo{flex:none;width:76px;height:76px;aspect-ratio:auto;border-radius:50%;overflow:hidden}
+  .rail img{width:100%;height:100%;border-radius:50%}
+  .rail-photo .avatar-init{font-size:26px;border-radius:50%}
+  .rail h2{font-size:22px;margin-top:9px}
+  .rail .role{font-size:8.5px}
+  .rail-stats{gap:6px;margin-top:10px}
+  .rstat{padding:6px 8px}
+  .rstat .v{font-size:18px}
+  .rail .note{font-size:12px;padding-top:9px}
+  .stage-cols{gap:12px}
+  .scol{gap:6px}
+  .scol.is-empty{display:none}
+  .scol-head{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+  .scol-head .nm{font-size:9.5px}
+  .scol-head .ct{font-size:17px}
+  .lcard{padding:7px}
+  .lcard img,.lcard .noimg{width:62px;height:46px}
+  .lcard .ln{font-size:14px;white-space:normal;line-height:1.15}
+  .lcard .lv{font-size:12px;white-space:normal;line-height:1.25}
+  .lcard .lx{font-size:11.5px;-webkit-line-clamp:3}
+  .scol-body.compact .lcard{padding:7px}
+  .scol-body.compact .lcard img,.scol-body.compact .lcard .noimg{width:62px;height:46px}
+  .scol-body.compact .lcard .lx{display:-webkit-box}
+  .scol-body.compact .lcard .flags{position:static}
+  .scol-body.compact .lcard.hasflags .ln{padding-right:0}
+  .cyclebar{position:sticky;bottom:8px;z-index:20;gap:6px;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .cycle-label{font-size:8px}
+  .thumbs{flex-wrap:wrap;gap:5px}
+  .thumb{min-height:34px;padding:3px}
+  .thumb img{width:26px;height:26px}
+  .progress{display:none}
+  .cycle-label.upnext{display:none}
+  .cbtn{min-width:38px;min-height:36px}
+  .footstamp{display:none}
+  .snap-overlay{padding:10px}
+  .snap-card{padding:16px}
 }
 /* ---------- phone landscape (short viewport, ~900x400) ----------
    The fit-to-screen layout above assumes a tall 16:9 stage. On a phone held
@@ -611,8 +707,8 @@ function mcell(p,stage){
      person's page. */
   var count=(p.pipe&&typeof p.pipe[stage.id]==='number') ? p.pipe[stage.id]
     : (stage.id==='sold' ? p.soldDeals.length : byStage(p,stage.id).length);
-  if(!count) return '<div class="cell count zero"><span class="count-num">—</span></div>';
-  return '<div class="cell count"><span class="count-num" style="color:'+stage.color+'">'+count+'</span></div>';
+  if(!count) return '<div class="cell count zero"><span class="cell-stage-label">'+stage.label+'</span><span class="count-num">—</span></div>';
+  return '<div class="cell count"><span class="cell-stage-label">'+stage.label+'</span><span class="count-num" style="color:'+stage.color+'">'+count+'</span></div>';
 }
 function lcard(c,sold){
   return '<div class="lcard'+(sold?' soldcard':'')+(c.flags?' hasflags':'')+'">'+imgTag(c,c.veh)+'<div class="li"><div class="ln">'+c.n+'</div><div class="lv">'+c.veh+(c.stock?' · '+c.stock:'')+'</div><div class="lx">'+(sold?'<span class="amt">'+c.note+'</span>':c.next)+'</div>'+(c.flags?'<div class="flags" style="margin-top:3px">'+c.flags+'</div>':'')+'</div></div>';
@@ -645,7 +741,7 @@ PEOPLE.forEach(function(p){
     /* Detail-panel stage counts read from the same Dec 12 census totals (p.pipe)
        as the overview rows, so the two views never disagree. */
     var dct=(p.pipe&&typeof p.pipe[s.id]==='number') ? p.pipe[s.id] : list.length;
-    html+='<div class="scol"><div class="scol-head"><span class="nm" style="color:'+s.color+'">'+s.label+'</span><span class="ct">'+dct+'</span></div><div class="scol-body'+(list.length>=7?' compact':'')+'">';
+    html+='<div class="scol'+(dct?'':' is-empty')+'"><div class="scol-head"><span class="nm" style="color:'+s.color+'">'+s.label+'</span><span class="ct">'+dct+'</span></div><div class="scol-body'+(list.length>=7?' compact':'')+'">';
     if(!list.length) html+='<div class="scol-empty">NONE</div>';
     list.forEach(function(c){ html+=lcard(c, s.id==='sold'); });
     html+='</div></div>';
