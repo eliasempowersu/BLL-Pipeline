@@ -472,16 +472,16 @@ html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
           <option value="2026-12" selected>December 2026 — Live</option>
         </select>
       </label>
-      <span class="date">DAY 13 OF 27 · PULLED DEC 15, 2026</span>
+      <span class="date">DAY 14 OF 27 · PULLED DEC 16, 2026</span>
     </div>
   </header>
 
   <section class="tiles" aria-label="Store summary">
-    <div class="tile"><span class="k">Working clients</span><span class="v">90</span><span class="c">Active — of 124 December leads</span></div>
-    <div class="tile"><span class="k">New — not contacted</span><span class="v v-red">10</span><span class="c">Of 124 December leads</span></div>
-    <div class="tile"><span class="k">Appointments created</span><span class="v v-cyan">17</span><span class="c">Dec 1–15 · team total</span></div>
-    <div class="tile"><span class="k">Sold MTD</span><span class="v v-lime">11 <small>units</small></span><span class="c">$32,300 total gross</span></div>
-    <div class="tile"><span class="k">Calls / Texts MTD</span><span class="v">454 <small>/ 744</small></span><span class="c">Purple Cloud · Dec 1–15</span></div>
+    <div class="tile"><span class="k">Working clients</span><span class="v">90</span><span class="c">Active — of 141 December leads</span></div>
+    <div class="tile"><span class="k">New — not contacted</span><span class="v v-red">10</span><span class="c">Of 141 December leads</span></div>
+    <div class="tile"><span class="k">Appointments created</span><span class="v v-cyan">21</span><span class="c">Dec 1–16 · team total</span></div>
+    <div class="tile"><span class="k">Sold MTD</span><span class="v v-lime">12 <small>units</small></span><span class="c">$39,659 total gross</span></div>
+    <div class="tile"><span class="k">Calls / Texts MTD</span><span class="v">516 <small>/ 828</small></span><span class="c">Purple Cloud · Dec 1–16</span></div>
   </section>
 
   <section class="track" aria-label="Pipeline stage track">
@@ -502,7 +502,7 @@ html[data-hatch-target="tv"] .rstat .v{font-size:14px;margin-top:1px}
       <div class="cycle-label upnext">Up next<strong id="nextLabel">—</strong></div>
       <button type="button" class="fsbtn" id="fsBtn" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
     </div>
-    <p class="footstamp">SOURCE: BLL WAR ROOM — SALES PEOPLE TAB · SALES LOG DEC 1–15 · ELEADS DEC 1–15 · PURPLE CLOUD DEC 1–15 · PULLED DEC 15, 2026 · CAR PHOTOS ARE THE DEALERSLINK TITLE PHOTO FOR EACH STOCKED CAR · SOLD-CAR PHOTOS ARE LOCAL ARCHIVED COPIES, KEPT ON THE BOARD THROUGH DEC 31, 2026 · MODEL IMAGE SHOWN ONLY WHERE NO STOCK PHOTO EXISTS</p>
+    <p class="footstamp">SOURCE: BLL WAR ROOM — SALES PEOPLE TAB · SALES LOG DEC 1–16 · ELEADS DEC 1–16 · PURPLE CLOUD DEC 1–16 · PULLED DEC 16, 2026 · WORKING-CLIENT LISTS AND STAGE COUNTS ARE THE DEC 15, 2026 PULL CARRIED FORWARD (THE DEC 16 PER-RECORD EXPORT COULD NOT BE VERIFIED) · CAR PHOTOS ARE THE DEALERSLINK TITLE PHOTO FOR EACH STOCKED CAR · SOLD-CAR PHOTOS ARE LOCAL ARCHIVED COPIES, KEPT ON THE BOARD THROUGH DEC 31, 2026 · MODEL IMAGE SHOWN ONLY WHERE NO STOCK PHOTO EXISTS</p>
   </footer>
 </div>
 <div class="snap-overlay" id="snapOverlay" role="dialog" aria-modal="true" aria-labelledby="snapTitle">
@@ -525,7 +525,9 @@ var STAGES=[
  {id:'inactive',label:'Inactive',color:'#7d8aa0'},
  {id:'sold',label:'Sold',color:'#39da88'}
 ];
-/* Pipeline counts — eLEADS census, Dec 1–15, 2026 (124 December records):
+/* Pipeline counts — eLEADS census from the Dec 15, 2026 pull, carried forward
+   (the Dec 16 per-record export could not be verified; the working-client
+   lists below are that same Dec 15 pull, not a fresh Dec 16 rebuild):
    New 10 · Working 45 · Manager Review 5 · Customer Engaged 13 · Negotiation 11 ·
    Appointment 4 · Sold (eLEADS) 6 · Inactive 30. Active pipeline = 90 working
    clients (Ripley 36, Arabi 24, Henry 21, Contreras 8, Elias David 1,
@@ -534,14 +536,14 @@ var STAGES=[
    Room board.
    Lead Statistics: Unique 110 / Gross 176.
    The Sold stage — track node, overview column and person pages — follows the
-   December sales log instead (owner-verified): 11 deals totaling $32,300
-   front+back (Arabi 5 / $10,404, Henry 3 / $13,894, Ripley 3 / $8,003; New 7
-   units $29,131, Used 4 units $3,168), matching the Sold MTD tile. No new
-   deals since Dec 12 — gross rose from $24,341 as the Gauger (114471), Pacot
-   (114480) and Dodd (114481) deals finalized higher in the log. The log
-   credits the GAUGER deal (114471) to Ripley, so Gauger sits in Ripley's
-   sold deals. The two rulers stay separate and are not merged. */
-var TRACK_COUNTS={new:10,working:45,engaged:13,negotiation:11,mgrreview:5,appointment:4,inactive:30,sold:11};
+   December sales log instead (owner-verified), Dec 1–16: 12 deals totaling
+   $39,659 front+back (Arabi 5 / $10,404, Ripley 4 / $15,362, Henry 3 / $13,894),
+   matching the Sold MTD tile. New since the Dec 15 board: the Blankenship
+   Corolla (deal 114484) closed Dec 15 for Ripley, and the Morcom XC90
+   finalized higher in the log at $5,122. The log credits the GAUGER deal
+   (114471) to Ripley, so Gauger sits in Ripley's sold deals. The two rulers
+   stay separate and are not merged. */
+var TRACK_COUNTS={new:10,working:45,engaged:13,negotiation:11,mgrreview:5,appointment:4,inactive:30,sold:12};
 var F_MGR='<span class="flag mgr">Manager Review</span>';
 var F_NA='<span class="flag na">Not Available</span>';
 var F_SAME='<span class="flag same">Same Car ×2</span>';
@@ -550,10 +552,10 @@ function L(n,veh,stock,img,stage,next,flags){return {n:n,veh:veh,stock:stock,img
 function S(n,veh,stock,img,note){return {n:n,veh:veh,stock:stock,img:img,note:note}}
 var PEOPLE=[
 {id:'ripley',name:'David Ripley',short:'Ripley',photo:'assets/ripley.jpg',color:'#31a9f4',
- act:{showroom:5,phone:7,internet:28,appts:2,calls:114,texts:358},
- total:36,pipe:{new:0,working:19,engaged:4,negotiation:6,mgrreview:5,appointment:2,sold:3,inactive:0},
- sold:{units:3,total:'$8,003',front:'$7,853',back:'$150'},
- note:'Largest book on the board — 36 working clients, 3 sold in December. The log credits the Gauger XC90 deal (114471) to Ripley.',
+ act:{showroom:5,phone:9,internet:28,appts:2,calls:134,texts:386},
+ total:36,pipe:{new:0,working:19,engaged:4,negotiation:6,mgrreview:5,appointment:2,sold:4,inactive:0},
+ sold:{units:4,total:'$15,362',front:'$14,612',back:'$750'},
+ note:'36 working clients, 4 sold in December for $15,362 — top gross on the board — including the Blankenship Corolla (deal 114484) closed Dec 15. The log credits the Gauger XC90 deal (114471) to Ripley.',
  leads:[
   L('Alexander Buchanan','Trade — 2003 Legacy','','','negotiation','Carfax trade lead, Roanoke VA 24014, no vehicle of interest; trade is a 2003 Subaru Legacy/Outback, Carfax range $470-$680. Carfax trade-in email being sent by the morning run (a manual trade email already went out 12/11 — recheck before any duplicate). NEXT — David to follow up again this afternoon.'),
   L('Alexander Kerr','2022 GMC Yukon XL','LLB4353A','LLB4353A.jpg','working','Carfax, 2022 Yukon XL LLB4353A (not available): email #4 due Dec 9 — pivot to similar Yukon XL options.',F_NA+F_SAME),
@@ -595,11 +597,12 @@ var PEOPLE=[
 
  soldDeals:[
   S('Hardesty','2027 BMW 330','LLB4401','LLB4401.jpg','Sold Dec 2 · $520 total'),
-  S('Morcom','2026 Volvo XC90','LRV2376','car-xc90.jpg','Sold Dec 5 · $117 total'),
-  S('Gauger','2027 Volvo XC90','LLV4402','car-xc90.jpg','Sold Dec 8 · Deal 114471 · $76,495 · +$7,366 total')
+  S('Morcom','2026 Volvo XC90','LRV2376','car-xc90.jpg','Sold Dec 5 · $5,122 total'),
+  S('Gauger','2027 Volvo XC90','LLV4402','car-xc90.jpg','Sold Dec 8 · Deal 114471 · $76,495 · +$7,366 total'),
+  S('Blankenship','2015 Toyota Corolla','LLL6443A','LLL6443A.jpg','Sold Dec 15 · Deal 114484 · $13,475 · $2,354 total')
  ]},
 {id:'arabi',name:'Pirooz Arabi',short:'Arabi',photo:'assets/arabi.jpg',color:'#ff7626',
- act:{showroom:8,phone:9,internet:14,appts:4,calls:102,texts:169},
+ act:{showroom:9,phone:12,internet:14,appts:5,calls:123,texts:186},
  total:24,pipe:{new:3,working:11,engaged:5,negotiation:4,mgrreview:0,appointment:1,sold:5,inactive:0},
  sold:{units:5,total:'$10,404',front:'$7,704',back:'$2,700'},
  note:'24 working clients, 5 sold for $10,404 — Shannon Dodd’s XC90 (deal 114481) closed Dec 12 at $3,738. Gauger is credited to Ripley in the log.',
@@ -641,7 +644,7 @@ var PEOPLE=[
  act:{showroom:2,phone:10,internet:17,appts:1,calls:130,texts:62},
  total:21,pipe:{new:4,working:12,engaged:3,negotiation:1,mgrreview:0,appointment:1,sold:3,inactive:0},
  sold:{units:3,total:'$13,894',front:'$10,278',back:'$3,615'},
- note:'Top gross on the board — 21 working clients, 3 sold for $13,894, led by the Lowe X5 at $10,312. Jessie Hart’s XC90 (deal 114483) closed Dec 12.',
+ note:'21 working clients, 3 sold for $13,894, led by the Lowe X5 at $10,312. Jessie Hart’s XC90 (deal 114483) closed Dec 12.',
  leads:[
   L('Dennis Chase','No vehicle pinned','','','new','VENDOR solicitation (hole-in-one insurance), not a car buyer. No sales follow-up — forward to manager and close as non-sales if agreed. Lead still shows Active/New in eLEADS.'),
   L('Martin Pamphile','2026 BMW X6','LRP3709','LRP3709.jpg','appointment','Used 2026 BMW X6, LRP3709 — his appointment was TODAY 12/12 at 8:00 AM. NEXT — confirm the appointment outcome and follow up today.'),
@@ -672,7 +675,7 @@ var PEOPLE=[
   S('Jessie Hart','2026 Volvo XC90','LLV4219','LLV4219.jpg','Sold Dec 12 · Deal 114483 · $1,159 total')
  ]},
 {id:'contreras',name:'Isaiah Contreras',short:'Contreras',photo:'assets/contreras.jpg',color:'#2da8ee',
- act:{showroom:0,phone:7,internet:6,appts:6,calls:54,texts:100},
+ act:{showroom:0,phone:8,internet:10,appts:9,calls:68,texts:139},
  total:8,pipe:{new:5,working:3,engaged:0,negotiation:0,mgrreview:0,appointment:0,sold:0,inactive:0},
  sold:null,
  note:'8 working clients — five new leads landed Dec 15 (Timmons, Mobaideen, Farmer, Broggin, Allen) and Krick is working a GLE 580 price question.',
@@ -689,7 +692,7 @@ var PEOPLE=[
 
  soldDeals:[]},
 {id:'elias',name:'Elias David',short:'Elias',photo:'assets/elias.jpg',color:'#f5b83d',
- act:{showroom:0,phone:1,internet:0,appts:0,calls:21,texts:39},
+ act:{showroom:2,phone:1,internet:0,appts:0,calls:25,texts:39},
  total:1,pipe:{new:0,working:0,engaged:1,negotiation:0,mgrreview:0,appointment:0,sold:0,inactive:0},
  sold:null,
  note:'1 working client.',
@@ -699,7 +702,7 @@ var PEOPLE=[
 
  soldDeals:[]},
 {id:'brown',name:'Ashton Brown',short:'Brown',photo:'assets/brown.jpg',initials:'AB',color:'#b78bfa',
- act:{showroom:0,phone:0,internet:0,appts:4,calls:33,texts:16},
+ act:{showroom:0,phone:0,internet:0,appts:4,calls:36,texts:16},
  total:0,pipe:{new:0,working:0,engaged:0,negotiation:0,mgrreview:0,appointment:0,sold:0,inactive:0},
  sold:null,
  note:'No working clients on the Dec 15 pull.',
@@ -745,9 +748,9 @@ function imgTag(lead,alt){
 }
 function mcell(p,stage){
   /* Matrix counts are the per-person totals from the Dec 15 eLEADS census
-     (p.pipe). The Sold column follows the December sales log per person (Arabi 5,
-     Henry 3, Ripley 3) and sums to 11, matching the Sold MTD tile and each
-     person's page. */
+     (p.pipe), carried forward. The Sold column follows the December sales log
+     per person (Arabi 5, Ripley 4, Henry 3) and sums to 12, matching the Sold
+     MTD tile and each person's page. */
   var count=(p.pipe&&typeof p.pipe[stage.id]==='number') ? p.pipe[stage.id]
     : (stage.id==='sold' ? p.soldDeals.length : byStage(p,stage.id).length);
   if(!count) return '<div class="cell count zero"><span class="cell-stage-label">'+stage.label+'</span><span class="count-num">—</span></div>';
@@ -773,8 +776,8 @@ PEOPLE.forEach(function(p){
   html+='<section class="page" data-page="'+p.id+'" aria-label="'+p.name+' pipeline"><div class="person-page"><aside class="rail"><div class="rail-photo">'+personPhoto(p,'rail')+'</div><h2 style="color:'+p.color+'">'+p.name+'</h2><div class="role">Salesperson — Working Clients</div><div class="rail-stats">'
     +'<div class="rstat"><span class="k">Working clients</span><span class="v">'+(p.total||p.leads.length)+'</span></div>'
     +'<div class="rstat"><span class="k">Appointments</span><span class="v">'+p.act.appts+'</span></div>'
-    +'<div class="rstat"><span class="k">Calls · Dec 1–15</span><span class="v">'+p.act.calls+'</span></div>'
-    +'<div class="rstat"><span class="k">Texts · Dec 1–15</span><span class="v">'+p.act.texts+'</span></div>'
+    +'<div class="rstat"><span class="k">Calls · Dec 1–16</span><span class="v">'+p.act.calls+'</span></div>'
+    +'<div class="rstat"><span class="k">Texts · Dec 1–16</span><span class="v">'+p.act.texts+'</span></div>'
     +(p.sold
       ? '<div class="rstat"><span class="k">Sold MTD</span><span class="v" style="color:var(--lime)">'+p.sold.units+' units</span></div><div class="rstat"><span class="k">Gross MTD</span><span class="v" style="color:var(--lime)">'+p.sold.total+'</span></div>'
       : '<div class="rstat"><span class="k">Internet ups</span><span class="v">'+p.act.internet+'</span></div><div class="rstat"><span class="k">Showroom / Phone</span><span class="v">'+p.act.showroom+' / '+p.act.phone+'</span></div>')
